@@ -1,0 +1,3320 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="editorial">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROBAVERSE SMA — Belajar Peluang, Statistika & Kombinatorika</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+  /* ==================== SISTEM VARIABEL 3 TEMA TAMPILAN ==================== */
+  :root, html[data-theme="editorial"] {
+    --bg-main: #FAF8F5;
+    --bg-dot: #E2DBD0;
+    --bg-surface: #FFFFFF;
+    --bg-elevated: #F4F0E8;
+    --bg-header: rgba(255, 253, 249, 0.94);
+    --bg-hero: #0F2942;
+    --hero-text: #FFFFFF;
+    --hero-sub: #CBD5E1;
+    --text-main: #182230;
+    --text-muted: #526071;
+    --border-color: #DCD4C6;
+    --border-strong: #B8AE9E;
+    --shadow-3d: #DFD7C8;
+    --primary: #0F766E;
+    --primary-hover: #0D5E58;
+    --primary-shadow: #094540;
+    --primary-soft: #CCFBF1;
+    --primary-soft-text: #0F766E;
+    --accent: #D97706;
+    --accent-soft: #FEF3C7;
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --card-radius: 0.85rem;
+    --btn-radius: 0.55rem;
+  }
+
+  html[data-theme="cyber"] {
+    --bg-main: #090D16;
+    --bg-dot: #1E293B;
+    --bg-surface: #111827;
+    --bg-elevated: #1E293B;
+    --bg-header: rgba(15, 23, 42, 0.92);
+    --bg-hero: linear-gradient(135deg, #0F172A 0%, #1E1B4B 100%);
+    --hero-text: #F8FAFC;
+    --hero-sub: #94A3B8;
+    --text-main: #F1F5F9;
+    --text-muted: #94A3B8;
+    --border-color: #2D3B52;
+    --border-strong: #475569;
+    --shadow-3d: #04070D;
+    --primary: #06B6D4;
+    --primary-hover: #0891B2;
+    --primary-shadow: #155E75;
+    --primary-soft: rgba(6, 182, 212, 0.16);
+    --primary-soft-text: #22D3EE;
+    --accent: #F59E0B;
+    --accent-soft: rgba(245, 158, 11, 0.16);
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --card-radius: 0.9rem;
+    --btn-radius: 0.5rem;
+  }
+
+  html[data-theme="playful"] {
+    --bg-main: #F0F7FF;
+    --bg-dot: #CFE2FF;
+    --bg-surface: #FFFFFF;
+    --bg-elevated: #EFF6FF;
+    --bg-header: rgba(255, 255, 255, 0.95);
+    --bg-hero: #2563EB;
+    --hero-text: #FFFFFF;
+    --hero-sub: #DBEAFE;
+    --text-main: #1E293B;
+    --text-muted: #475569;
+    --border-color: #CBD5E1;
+    --border-strong: #94A3B8;
+    --shadow-3d: #CBD5E1;
+    --primary: #16A34A;
+    --primary-hover: #15803D;
+    --primary-shadow: #166534;
+    --primary-soft: #DCFCE7;
+    --primary-soft-text: #15803D;
+    --accent: #F97316;
+    --accent-soft: #FFEDD5;
+    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --card-radius: 1.15rem;
+    --btn-radius: 0.85rem;
+  }
+
+  /* ==================== APLIKASI VARIABEL KE SELURUH KOMPONEN ==================== */
+  body {
+    background-color: var(--bg-main) !important;
+    background-image: radial-gradient(var(--bg-dot) 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: var(--text-main) !important;
+    font-family: var(--font-body) !important;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 250ms ease, color 250ms ease;
+  }
+
+  h1, h2, .ka-serif {
+    font-family: var(--font-display) !important;
+    letter-spacing: -0.02em;
+  }
+
+  header {
+    background-color: var(--bg-header) !important;
+    backdrop-filter: blur(12px);
+    border-bottom: 1.5px solid var(--border-color) !important;
+  }
+
+  .step-tracker-bar {
+    background-color: var(--bg-header) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1.5px solid var(--border-color) !important;
+    padding: 0.65rem 0.75rem;
+  }
+
+  /* Kartu Utama & Elevated */
+  .arch-surface, .theme-card {
+    background-color: var(--bg-surface) !important;
+    border: 1.5px solid var(--border-color) !important;
+    border-radius: var(--card-radius) !important;
+    box-shadow: 0 4px 0 var(--shadow-3d), 0 10px 24px rgba(0, 0, 0, 0.05) !important;
+    color: var(--text-main) !important;
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease !important;
+  }
+  .arch-surface:hover {
+    border-color: var(--primary) !important;
+  }
+
+  .arch-elevated {
+    background-color: var(--bg-elevated) !important;
+    border: 1.5px solid var(--border-color) !important;
+    border-radius: calc(var(--card-radius) - 0.15rem) !important;
+    color: var(--text-main) !important;
+  }
+
+  /* Hero Banner Adaptif */
+  .hero-banner-box {
+    background: var(--bg-hero) !important;
+    color: var(--hero-text) !important;
+    border-radius: var(--card-radius) !important;
+    border: 1.5px solid var(--border-color);
+  }
+  .hero-banner-box p {
+    color: var(--hero-sub) !important;
+  }
+
+  /* Adaptasi Teks & Background Utility pada Mode Gelap (Cyber Theme) */
+  html[data-theme="cyber"] .bg-white {
+    background-color: #111827 !important;
+    color: #F1F5F9 !important;
+  }
+  html[data-theme="cyber"] .bg-\[\#F7F8FA\],
+  html[data-theme="cyber"] .bg-\[\#F6F3ED\] {
+    background-color: #1E293B !important;
+    color: #F1F5F9 !important;
+  }
+  html[data-theme="cyber"] .bg-\[\#F0F5FF\],
+  html[data-theme="cyber"] .bg-blue-50 {
+    background-color: rgba(6, 182, 212, 0.14) !important;
+    border-color: rgba(6, 182, 212, 0.35) !important;
+  }
+  html[data-theme="cyber"] .text-\[\#21242C\],
+  html[data-theme="cyber"] .text-\[\#0A2A66\],
+  html[data-theme="cyber"] .text-\[\#444950\],
+  html[data-theme="cyber"] .text-\[\#1A1F2C\] {
+    color: #F1F5F9 !important;
+  }
+  html[data-theme="cyber"] .text-\[\#5F6368\] {
+    color: #94A3B8 !important;
+  }
+  html[data-theme="cyber"] .text-\[\#1865F2\] {
+    color: #22D3EE !important;
+  }
+  html[data-theme="cyber"] .border-\[\#D6D8DA\],
+  html[data-theme="cyber"] .border-\[\#E3E5E8\],
+  html[data-theme="cyber"] .border-\[\#E5DFD5\] {
+    border-color: #2D3B52 !important;
+  }
+
+  /* Tombol Taktil 3D */
+  .btn-base {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--btn-radius) !important;
+    font-size: 0.875rem;
+    font-weight: 700 !important;
+    padding: 0.6rem 1.15rem;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: transform 120ms ease, box-shadow 140ms ease, background-color 150ms ease !important;
+    user-select: none;
+  }
+  .btn-base:hover { transform: translateY(-1.5px); }
+  .btn-base:active { transform: translateY(2px) scale(0.985) !important; }
+
+  .btn-amber {
+    background-color: var(--primary) !important;
+    border-color: var(--primary-shadow) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 3px 0 var(--primary-shadow) !important;
+  }
+  html[data-theme="cyber"] .btn-amber {
+    color: #041019 !important;
+    font-weight: 800 !important;
+  }
+  .btn-amber:hover {
+    background-color: var(--primary-hover) !important;
+  }
+
+  .btn-secondary {
+    background-color: var(--bg-surface) !important;
+    color: var(--primary) !important;
+    border: 1.5px solid var(--border-color) !important;
+    box-shadow: 0 2px 0 var(--shadow-3d) !important;
+  }
+  .btn-secondary:hover {
+    background-color: var(--primary-soft) !important;
+    border-color: var(--primary) !important;
+  }
+
+  .btn-outline {
+    background-color: var(--bg-surface) !important;
+    color: var(--text-main) !important;
+    border: 1.5px solid var(--border-strong) !important;
+    box-shadow: 0 2px 0 var(--shadow-3d) !important;
+  }
+  .btn-outline:hover {
+    border-color: var(--primary) !important;
+    color: var(--primary) !important;
+  }
+
+  .tag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 0.45rem;
+    padding: 0.22rem 0.65rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-elevated);
+    color: var(--text-muted);
+  }
+
+  .field-input {
+    background-color: var(--bg-surface) !important;
+    border: 1.5px solid var(--border-strong) !important;
+    border-radius: var(--btn-radius) !important;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    color: var(--text-main) !important;
+  }
+  .field-input:focus {
+    outline: none;
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px var(--primary-soft) !important;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.48rem 0.85rem;
+    border-radius: var(--btn-radius);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-main);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 180ms ease;
+  }
+  .nav-link:hover {
+    color: var(--primary);
+    background-color: var(--primary-soft);
+  }
+  .nav-link.active {
+    background-color: var(--primary) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 0 var(--primary-shadow);
+  }
+  html[data-theme="cyber"] .nav-link.active {
+    color: #041019 !important;
+  }
+
+  .step-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--btn-radius);
+    font-size: 0.75rem;
+    font-weight: 700;
+    border: 1.5px solid var(--border-color);
+    background: var(--bg-elevated);
+    color: var(--text-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 180ms ease;
+  }
+  .step-pill.current {
+    background-color: var(--primary) !important;
+    border-color: var(--primary-shadow) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 0 var(--primary-shadow);
+  }
+  html[data-theme="cyber"] .step-pill.current {
+    color: #041019 !important;
+  }
+  .step-pill.completed {
+    background: #ECFDF5;
+    border-color: #10B981;
+    color: #047857;
+  }
+  .step-num-circle {
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 800;
+    background: rgba(0,0,0,0.08);
+  }
+  .step-pill.current .step-num-circle {
+    background: #FFFFFF;
+    color: var(--primary);
+  }
+  .step-pill.completed .step-num-circle {
+    background: #10B981;
+    color: #FFFFFF;
+  }
+
+  .next-step-callout {
+    background: var(--bg-surface) !important;
+    border: 1.5px solid var(--border-color) !important;
+    border-left: 5px solid var(--accent) !important;
+    border-radius: var(--card-radius) !important;
+    box-shadow: 0 3px 0 var(--shadow-3d) !important;
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .ka-unit-card { border-top: 4px solid var(--primary) !important; }
+  .section-panel { display: none; animation: panelEnter 240ms ease-out; }
+  .section-panel.active { display: block; }
+  @keyframes panelEnter {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .die-box {
+    width: 68px;
+    height: 68px;
+    border-radius: 0.85rem;
+    background: linear-gradient(145deg, #FFFFFF 0%, #F5F2EB 100%);
+    color: #1A1F2C;
+    border: 2px solid #1A1F2C;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.85rem;
+    font-weight: 700;
+    box-shadow: 0 5px 0 #1A1F2C, 0 8px 16px rgba(26, 31, 44, 0.12);
+  }
+  .die-box.rolling { animation: diceShake 0.4s infinite linear; }
+  @keyframes diceShake {
+    0%, 100% { transform: rotate(0deg) scale(1.03); }
+    25% { transform: rotate(12deg) scale(1.06); }
+    75% { transform: rotate(-12deg) scale(1.06); }
+  }
+
+  .combo-chip {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    padding: 0.35rem 0.6rem;
+    border-radius: 0.45rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .ball-token {
+    width: 22px;
+    height: 22px;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #ffffff;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .ka-mastery-box {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1.5px solid var(--border-strong);
+    display: inline-block;
+  }
+  .ka-mastery-box.mastered {
+    background-color: var(--primary);
+    border-color: var(--primary);
+  }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  @media (max-width: 767px) { body { padding-bottom: 5rem; } }
+  html, body { max-width: 100%; overflow-x: hidden; }
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<!-- ==================== MODAL PORTAL LOGIN SISWA VS GURU ==================== -->
+<div id="grade-gate-overlay" role="dialog" aria-modal="true" aria-labelledby="gate-title" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+  <div class="max-w-3xl w-full theme-card p-6 sm:p-10 space-y-6 shadow-2xl my-auto">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E3E5E8] pb-5">
+      <div class="space-y-1.5">
+        <span class="tag-pill font-mono" style="color: var(--primary); background: var(--primary-soft);">PROBAVERSE ACADEMY • Portal Belajar</span>
+        <h2 id="gate-title" class="text-2xl sm:text-3xl font-extrabold leading-tight">
+          Untuk setiap siswa, setiap kelas. Hasil nyata.
+        </h2>
+        <p class="text-sm text-[#5F6368] max-w-xl leading-relaxed">
+          Pilih peran Anda di bawah ini untuk memulai sesi belajar mandiri terstruktur atau mengelola kelas pengajaran.
+        </p>
+      </div>
+      <div class="w-12 h-12 rounded-xl text-white flex items-center justify-center font-serif font-extrabold text-xl shrink-0 shadow-sm" style="background: var(--primary);">
+        P∞
+      </div>
+    </div>
+
+    <!-- Pilihan Tampilan Tema langsung di Portal Awal -->
+    <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg border border-[#D6D8DA] bg-[#F7F8FA]">
+      <span class="text-xs font-bold flex items-center gap-1.5"><i data-lucide="palette" class="w-4 h-4" style="color: var(--primary);"></i> Pilih Gaya Tampilan Web:</span>
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" onclick="applyWebTheme('editorial')" data-theme-btn="editorial" class="btn-base btn-secondary text-[11px] py-1 px-2.5">1. Editorial Emerald</button>
+        <button type="button" onclick="applyWebTheme('cyber')" data-theme-btn="cyber" class="btn-base btn-secondary text-[11px] py-1 px-2.5">2. Cyber Dark Lab</button>
+        <button type="button" onclick="applyWebTheme('playful')" data-theme-btn="playful" class="btn-base btn-secondary text-[11px] py-1 px-2.5">3. EdTech Cerah</button>
+      </div>
+    </div>
+
+    <!-- Tab Pilihan Peran (Siswa vs Guru) -->
+    <div class="grid grid-cols-2 gap-2.5 p-1.5 rounded-lg bg-[#F7F8FA] border border-[#D6D8DA]">
+      <button id="tab-role-siswa" onclick="switchGateTab('siswa')" class="btn-base btn-amber text-xs sm:text-sm py-2.5">
+        <i data-lucide="graduation-cap" class="w-4 h-4"></i> Pelajar (Siswa)
+      </button>
+      <button id="tab-role-guru" onclick="switchGateTab('guru')" class="btn-base btn-secondary text-xs sm:text-sm py-2.5">
+        <i data-lucide="shield-check" class="w-4 h-4"></i> Pengajar (Guru)
+      </button>
+    </div>
+
+    <!-- Panel Login Siswa -->
+    <div id="gate-panel-siswa" class="space-y-5">
+      <div class="bg-[#F7F8FA] border border-[#E3E5E8] rounded-lg p-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="gate-student-name" class="block text-xs font-bold mb-1">Nama Lengkap Siswa *</label>
+            <input type="text" id="gate-student-name" placeholder="Contoh: Ahmad Fauzan" class="field-input w-full text-xs" onkeydown="if(event.key==='Enter') enterStudentClass()">
+          </div>
+          <div>
+            <label for="gate-student-class" class="block text-xs font-bold mb-1">Pilih Kelas *</label>
+            <select id="gate-student-class" class="field-input w-full text-xs font-bold cursor-pointer" onkeydown="if(event.key==='Enter') enterStudentClass()">
+              <option value="">-- Pilih Kelas Kamu --</option>
+              <optgroup label="Kelas X">
+                <option value="X-1|X">Kelas X-1</option>
+                <option value="X-2|X">Kelas X-2</option>
+                <option value="X-3|X">Kelas X-3</option>
+                <option value="X-4|X">Kelas X-4</option>
+              </optgroup>
+              <optgroup label="Kelas XI">
+                <option value="XI-1|XI">Kelas XI-1</option>
+                <option value="XI-2|XI">Kelas XI-2</option>
+                <option value="XI-3|XI">Kelas XI-3</option>
+                <option value="XI-4|XI">Kelas XI-4</option>
+              </optgroup>
+              <optgroup label="Kelas XII">
+                <option value="XII-1|XII">Kelas XII-1</option>
+                <option value="XII-2|XII">Kelas XII-2</option>
+                <option value="XII-3|XII">Kelas XII-3</option>
+                <option value="XII-4|XII">Kelas XII-4</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+
+        <div id="gate-siswa-error" class="hidden rounded bg-red-50 border border-red-300 px-3.5 py-2 text-xs text-red-700 font-bold">
+          ⚠ Harap isi Nama Lengkap dan pilih Kelas kamu terlebih dahulu.
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+          <p class="text-xs text-[#5F6368]">Sistem akan otomatis membuka materi, simulasi, dan kuis sesuai kelas yang kamu pilih.</p>
+          <button onclick="enterStudentClass()" class="btn-base btn-amber text-xs sm:text-sm py-2.5 px-6 shrink-0">
+            <i data-lucide="arrow-right-circle" class="w-4 h-4"></i> Masuk ke Kelas
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel Login Guru -->
+    <div id="gate-panel-guru" class="hidden space-y-5">
+      <div class="bg-[#F7F8FA] border border-[#D6D8DA] rounded-lg p-6 space-y-4">
+        <div class="flex items-start gap-3">
+          <div class="p-2.5 rounded-lg shrink-0" style="background: var(--primary-soft); color: var(--primary);">
+            <i data-lucide="key-round" class="w-5 h-5"></i>
+          </div>
+          <div class="space-y-1">
+            <h3 class="text-base font-bold">Dasbor Pengajar & Kendali Kelas</h3>
+            <p class="text-xs text-[#5F6368] leading-relaxed">
+              Kelola penugasan video pembelajaran, tinjau modul penguasaan siswa, tambah bank soal latihan, dan pantau skor evaluasi kelas.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <div>
+            <label class="block text-xs font-bold mb-1">Nama Guru Pengampu</label>
+            <input type="text" id="gate-teacher-name" placeholder="Contoh: Ibu Fadhilla, S.Pd." class="field-input w-full text-xs">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">PIN Akses Guru *</label>
+            <input type="password" id="teacher-pin-input" placeholder="Masukkan PIN Guru" class="field-input w-full text-xs" onkeydown="if(event.key==='Enter') loginTeacherMode()">
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-2">
+          <button onclick="switchGateTab('siswa')" class="btn-base btn-outline text-xs py-2 px-4">
+            ← Kembali ke Portal Pelajar
+          </button>
+          <button onclick="loginTeacherMode()" class="btn-base btn-amber text-xs py-2.5 px-5">
+            <i data-lucide="shield-check" class="w-4 h-4"></i> Masuk ke Dasbor Guru
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TOP HEADER DENGAN PENGALIH 3 TEMA ==================== -->
+<header class="sticky top-0 z-40 w-full">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
+    <!-- Brand Identity -->
+    <a href="#beranda" onclick="event.preventDefault(); navTo('home');" class="flex items-center gap-2.5 group focus-visible:outline-none shrink-0">
+      <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg text-white flex items-center justify-center font-serif font-extrabold text-sm sm:text-base shadow-sm" style="background: var(--primary);">
+        P∞
+      </div>
+      <div>
+        <div class="flex items-center gap-1.5">
+          <span class="font-black tracking-tight text-sm sm:text-lg">Probaverse</span>
+          <span class="hidden md:inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold uppercase" style="background: var(--primary-soft); color: var(--primary-soft-text);">SMA Academy</span>
+        </div>
+        <p class="text-[11px] text-[#5F6368] hidden sm:block leading-none">Peluang, Statistika & Kombinatorika</p>
+      </div>
+    </a>
+
+    <!-- Navigation Links -->
+    <nav id="main-nav" aria-label="Navigasi Kursus" class="hidden md:flex items-center gap-1 overflow-x-auto no-scrollbar py-1"></nav>
+
+    <!-- Theme Switcher, Course Selector & Sound -->
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <!-- Pemilih 3 Variasi Tampilan -->
+      <div class="flex items-center gap-1 bg-[#F7F8FA] border border-[#D6D8DA] rounded-lg px-2 py-1" title="Ganti Gaya Tampilan Web">
+        <i data-lucide="palette" class="w-3.5 h-3.5 shrink-0" style="color: var(--primary);"></i>
+        <select id="web-theme-select" onchange="applyWebTheme(this.value)" aria-label="Pilih Tema Tampilan" class="bg-transparent text-xs font-bold outline-none cursor-pointer pr-1">
+          <option value="editorial" class="bg-white text-slate-900">Tema 1: Editorial Emerald</option>
+          <option value="cyber" class="bg-slate-900 text-white">Tema 2: Cyber Dark Lab</option>
+          <option value="playful" class="bg-white text-slate-900">Tema 3: EdTech Cerah</option>
+        </select>
+      </div>
+
+      <span id="role-status-badge" class="hidden xl:inline-flex tag-pill text-[11px]" style="color: var(--primary-soft-text); background: var(--primary-soft);">Pelajar</span>
+
+      <div id="grade-selector-wrap" class="hidden sm:flex items-center gap-1.5 bg-[#F7F8FA] border border-[#D6D8DA] rounded-lg px-2.5 py-1.5">
+        <i id="grade-lock-icon" data-lucide="lock" class="w-3.5 h-3.5" style="color: var(--primary);"></i>
+        <span id="locked-grade-badge" class="text-xs font-bold pr-0.5">Kelas X</span>
+        <select id="global-grade-select" onchange="handleGlobalGradeChange(this.value)" aria-label="Pilih Kursus Jenjang" class="hidden bg-transparent text-xs font-bold outline-none cursor-pointer pr-1">
+          <option value="ALL" id="opt-global-all" class="bg-white text-slate-900">Semua Kursus (X–XII)</option>
+          <option value="X" class="bg-white text-slate-900">Matematika Kelas X</option>
+          <option value="XI" class="bg-white text-slate-900">Matematika Kelas XI</option>
+          <option value="XII" class="bg-white text-slate-900">Matematika Kelas XII</option>
+        </select>
+      </div>
+
+      <button id="btn-sound-toggle" type="button" onclick="toggleSoundFX()" title="Efek Suara" class="btn-base btn-outline text-xs py-1.5 px-2.5">
+        <i id="sound-toggle-icon" data-lucide="volume-2" class="w-3.5 h-3.5" style="color: var(--primary);"></i>
+      </button>
+
+      <button id="btn-presentation-mode" onclick="openPresentation()" class="hidden btn-base btn-amber text-xs py-1.5 px-3">
+        <i data-lucide="presentation" class="w-3.5 h-3.5"></i>
+      </button>
+
+      <button id="btn-switch-gate" onclick="switchRoleGate()" title="Ganti Kursus / Keluar" class="btn-base btn-outline text-xs py-1.5 px-2.5">
+        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+        <span id="lbl-switch-gate" class="hidden lg:inline">Ganti Kelas</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== STEP-BY-STEP GUIDED LEARNING TRACKER ==================== -->
+<div id="student-guided-stepper" class="step-tracker-bar sticky top-14 sm:top-16 z-30">
+  <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5" id="guided-steps-list">
+      <span class="text-[11px] font-extrabold uppercase tracking-wider shrink-0 mr-1 flex items-center gap-1" style="color: var(--primary);">
+        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Alur Belajar:
+      </span>
+      <button type="button" class="step-pill current" data-step-sec="home" onclick="navTo('home')">
+        <span class="step-num-circle">1</span> Orientasi & Target
+      </button>
+      <span class="text-xs font-bold opacity-50">→</span>
+      <button type="button" class="step-pill" data-step-sec="materi" onclick="navTo('materi')">
+        <span class="step-num-circle">2</span> Pahami Materi
+      </button>
+      <span class="text-xs font-bold opacity-50">→</span>
+      <button type="button" class="step-pill" data-step-sec="video" onclick="navTo('video')">
+        <span class="step-num-circle">3</span> Tonton Animasi & Video
+      </button>
+      <span class="text-xs font-bold opacity-50">→</span>
+      <button type="button" class="step-pill" data-step-sec="simulator" onclick="navTo('simulator')">
+        <span class="step-num-circle">4</span> Praktik Simulasi
+      </button>
+      <span class="text-xs font-bold opacity-50">→</span>
+      <button type="button" class="step-pill" data-step-sec="game" onclick="navTo('game')">
+        <span class="step-num-circle">5</span> Misi Brankas
+      </button>
+      <span class="text-xs font-bold opacity-50">→</span>
+      <button type="button" class="step-pill" data-step-sec="kuis" onclick="navTo('kuis')">
+        <span class="step-num-circle">6</span> Kuis & Sertifikat
+      </button>
+    </div>
+    <div id="guided-hint-badge" class="text-[11px] font-bold rounded-lg px-2.5 py-1 shrink-0 flex items-center gap-1.5" style="background: var(--primary-soft); color: var(--primary-soft-text);">
+      <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+      <span id="guided-hint-text">Langkah 1/6: Lihat peta materi kelasmu, lalu mulai ke Langkah 2.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MAIN CONTENT ==================== -->
+<main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+  <!-- ==================== 1. BERANDA / COURSE DASHBOARD ==================== -->
+  <section id="sec-home" class="section-panel active space-y-8">
+
+    <!-- Student Mastery Banner -->
+    <div id="student-welcome-banner" class="arch-surface border-l-4 p-6 sm:p-8 space-y-5" style="border-left-color: var(--primary) !important;">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="tag-pill" style="background: var(--primary-soft); color: var(--primary-soft-text);">
+              <i data-lucide="award" class="w-3.5 h-3.5"></i> Jalur Penguasaan Mandiri
+            </span>
+            <span id="student-banner-class" class="tag-pill">Kursus Kelas X</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold">
+            Selamat datang kembali, <span id="student-banner-name" style="color: var(--primary);">Peserta Didik</span>!
+          </h2>
+          <p class="text-sm text-[#5F6368] max-w-2xl leading-relaxed">
+            Kuasai konsep langkah demi langkah: pelajari artikel konsep, amati video & animasi visual, uji eksperimen di laboratorium virtual, dan selesaikan tantangan kuis untuk meraih poin penguasaan.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <button onclick="navTo('materi')" class="btn-base btn-amber text-xs">
+            <i data-lucide="book-open" class="w-4 h-4"></i> Lanjutkan Belajar
+          </button>
+          <button onclick="openLkpdModal()" class="btn-base btn-secondary text-xs">
+            <i data-lucide="clipboard-check" class="w-4 h-4"></i> Panduan LKPD Fisik
+          </button>
+          <button onclick="navTo('kuis')" class="btn-base btn-outline text-xs">
+            <i data-lucide="target" class="w-4 h-4 text-emerald-600"></i> Tantangan Kuis
+          </button>
+        </div>
+      </div>
+
+      <!-- Mastery Progress Bar -->
+      <div class="arch-elevated p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1.5 flex-1">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="flex items-center gap-2">
+              <span class="ka-mastery-box mastered"></span> Kemajuan Penguasaan Unit Kelas Ini
+            </span>
+            <span id="student-progress-text" class="font-mono" style="color: var(--primary);">0 / 3 Sub-Materi Selesai (0%)</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-200/70 overflow-hidden">
+            <div id="student-progress-bar" class="h-full transition-all duration-500 rounded-full" style="width: 0%; background: var(--primary);"></div>
+          </div>
+        </div>
+        <span id="student-quiz-badge" class="tag-pill shrink-0">Belum Ada Skor Kuis</span>
+      </div>
+    </div>
+
+    <!-- Banner Khusus Guru -->
+    <div id="teacher-welcome-banner" class="hidden arch-surface border-l-4 p-6 sm:p-8 space-y-6" style="border-left-color: var(--primary) !important;">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E3E5E8] pb-5">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="tag-pill" style="background: var(--primary-soft); color: var(--primary-soft-text);">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Dasbor Pengajar
+            </span>
+            <span class="tag-pill text-emerald-600">Akses Semua Unit X–XII</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold">
+            Selamat Bertugas, <span id="teacher-banner-name" style="color: var(--primary);">Bapak/Ibu Guru</span>
+          </h2>
+          <p class="text-sm text-[#5F6368] max-w-2xl leading-relaxed">
+            Pantau perkembangan penguasaan siswa, kelola tautan video pembelajaran pada setiap unit materi, tambahkan soal latihan baru, dan tampilkan mode presentasi kelas.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <button onclick="openPresentation()" class="btn-base btn-amber text-xs">
+            <i data-lucide="presentation" class="w-4 h-4"></i> Presentasi Kelas
+          </button>
+          <button onclick="navTo('teacher-admin')" class="btn-base btn-secondary text-xs">
+            <i data-lucide="clipboard-list" class="w-4 h-4"></i> Kelola Soal & Nilai
+          </button>
+        </div>
+      </div>
+
+      <!-- Statistik Cepat Guru -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="arch-elevated p-4">
+          <div class="text-xs font-bold text-[#5F6368] uppercase">Total Unit Materi</div>
+          <div class="text-2xl font-black mt-1">9 Pelajaran</div>
+          <div class="text-xs font-bold mt-0.5" style="color: var(--primary);">Kelas X, XI & XII</div>
+        </div>
+        <div class="arch-elevated p-4">
+          <div class="text-xs font-bold text-[#5F6368] uppercase">Soal Kustom Guru</div>
+          <div id="stat-custom-q" class="text-2xl font-black mt-1" style="color: var(--primary);">0</div>
+          <div class="text-xs text-[#5F6368] mt-0.5">Aktif di Latihan</div>
+        </div>
+        <div class="arch-elevated p-4">
+          <div class="text-xs font-bold text-[#5F6368] uppercase">Siswa Selesai Kuis</div>
+          <div id="stat-student-count" class="text-2xl font-black text-emerald-500 mt-1">0</div>
+          <div class="text-xs text-[#5F6368] mt-0.5">Tercatat di Laporan</div>
+        </div>
+        <div class="arch-elevated p-4">
+          <div class="text-xs font-bold text-[#5F6368] uppercase">Rata-Rata Skor</div>
+          <div id="stat-avg-score" class="text-2xl font-black mt-1">-</div>
+          <div class="text-xs text-[#5F6368] mt-0.5">Skala 0 – 100</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Section Adaptif Tema -->
+    <div class="hero-banner-box p-6 sm:p-10 lg:p-12 shadow-lg grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <article class="lg:col-span-7 space-y-5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold uppercase bg-white/15 text-amber-300">
+            <i data-lucide="compass" class="w-3.5 h-3.5"></i> Kurikulum Merdeka • Fase E & F
+          </span>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-white/10 text-white">
+            Pendekatan Mastery Learning
+          </span>
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-[2.6rem] font-bold leading-[1.2]">
+          Belajar Peluang, Statistika & Kombinatorika Secara Visual dan Terstruktur
+        </h1>
+
+        <p class="text-sm sm:text-base leading-relaxed max-w-2xl">
+          Dirancang dengan prinsip belajar tuntas: pahami konsep lewat artikel terpandu, tonton animasi visual & video penjelasan, praktikkan lewat simulasi <strong class="text-white">Smart Galton & Combo Box</strong>, lalu ukur pemahamanmu.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button onclick="navTo('materi')" class="btn-base bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold">
+            <i data-lucide="book-open" class="w-4 h-4"></i> Mulai Belajar Sekarang
+          </button>
+          <button onclick="navTo('simulator')" class="btn-base bg-white hover:bg-slate-100 text-slate-900 font-bold">
+            <i data-lucide="flask-conical" class="w-4 h-4"></i> Eksplorasi Simulasi
+          </button>
+          <button onclick="navTo('video')" class="btn-base bg-transparent border border-white/40 hover:bg-white/10 text-white">
+            <i data-lucide="play-circle" class="w-4 h-4"></i> Tonton Video & Animasi
+          </button>
+        </div>
+      </article>
+
+      <!-- Right Column: Identitas Karya -->
+      <aside class="lg:col-span-5">
+        <div class="arch-surface p-6 space-y-4 shadow-lg">
+          <div class="flex items-center justify-between border-b border-[#E3E5E8] pb-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--primary);">Informasi Pengembang</span>
+            <span class="text-xs font-mono font-bold text-[#5F6368]">2026</span>
+          </div>
+
+          <dl class="space-y-3 text-sm">
+            <div>
+              <dt class="text-[11px] font-bold text-[#5F6368] uppercase">Pengembang Media Pembelajaran</dt>
+              <dd class="font-bold mt-0.5">Fadhilla Putri Amalia Rosanita Tambunan</dd>
+            </div>
+            <div class="grid grid-cols-2 gap-4 pt-1">
+              <div>
+                <dt class="text-[11px] font-bold text-[#5F6368] uppercase">NIM</dt>
+                <dd class="font-mono font-bold mt-0.5">250504001</dd>
+              </div>
+              <div>
+                <dt class="text-[11px] font-bold text-[#5F6368] uppercase">Institusi</dt>
+                <dd class="font-bold mt-0.5">Universitas Samudra</dd>
+              </div>
+            </div>
+            <div class="pt-1">
+              <dt class="text-[11px] font-bold text-[#5F6368] uppercase">Alat Peraga Fisik Terintegrasi</dt>
+              <dd class="font-bold mt-0.5" style="color: var(--primary);">Smart Galton Board & Combo Box</dd>
+            </div>
+          </dl>
+
+          <div class="arch-elevated p-3 flex items-center justify-between text-xs">
+            <span class="font-bold">9 Unit • 4 Lab • 18 Latihan</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 font-bold">Siap Belajar</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Course Directory Cards -->
+    <div class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#D6D8DA] pb-3">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--primary);">Katalog Kursus</span>
+          <h2 class="text-2xl font-bold mt-0.5">Pilih Unit Pembelajaran Berdasarkan Jenjang</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-[#5F6368]">Klik kartu kursus untuk membuka daftar pelajaran dan latihan.</p>
+      </div>
+
+      <div id="home-grade-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </div>
+
+    <!-- Panduan Langkah Selanjutnya -->
+    <div class="next-step-callout">
+      <div class="space-y-0.5">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--primary);">Panduan Langkah Selanjutnya (Langkah 1 → 2)</span>
+        <h3 class="text-sm sm:text-base font-bold">Sudah siap mulai belajar? Buka modul bacaan sub-materi pertama kelasmu!</h3>
+      </div>
+      <button onclick="markStepAndGo('home', 'materi')" class="btn-base btn-amber text-xs shrink-0">
+        Lanjut ke Langkah 2: Baca Materi →
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 2. ARTIKEL & MODUL PELAJARAN ==================== -->
+  <section id="sec-materi" class="section-panel space-y-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#D6D8DA] pb-5">
+      <div class="space-y-1">
+        <span class="tag-pill" style="background: var(--primary-soft); color: var(--primary-soft-text);">Kurikulum Merdeka • Belajar Tuntas</span>
+        <h2 class="text-2xl sm:text-3xl font-bold">Daftar Unit & Pelajaran Matematika SMA</h2>
+        <p class="text-sm text-[#5F6368] max-w-2xl">Pilih pelajaran di bawah ini untuk membaca penjelasan konsep, rumus inti, penerapan alat peraga, dan contoh soal berlangkah.</p>
+      </div>
+    </div>
+
+    <div id="materi-grade-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6"></div>
+
+    <article id="materi-reader-card" class="arch-surface ka-unit-card p-5 sm:p-8 lg:p-10 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E3E5E8] pb-6">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="mr-badge" class="tag-pill font-mono" style="background: var(--primary-soft); color: var(--primary-soft-text);">KELAS X • SUB-MATERI 1.1</span>
+            <span class="tag-pill">Artikel Konsep & Contoh Soal</span>
+          </div>
+          <h3 id="mr-title" class="ka-serif text-2xl sm:text-3xl font-bold">Konsep Ruang Sampel & Peluang Dasar</h3>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button id="mr-btn-complete" onclick="toggleCurrentTopicCompleted()" class="btn-base btn-secondary text-xs">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> <span>Tandai Selesai</span>
+          </button>
+          <button id="mr-btn-video" onclick="openVideoTopic('X', 0)" class="btn-base btn-amber text-xs">
+            <i data-lucide="play-circle" class="w-4 h-4"></i> Tonton Video & Animasi
+          </button>
+          <button id="mr-btn-sim" onclick="navTo('simulator')" class="btn-base btn-outline text-xs">
+            <i data-lucide="flask-conical" class="w-4 h-4"></i> Praktik Simulasi
+          </button>
+          <button onclick="window.print()" title="Cetak Artikel Pelajaran" class="btn-base btn-outline text-xs px-2.5">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="space-y-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--primary);">1. Penjelasan Konsep & Definisi</h4>
+            <div id="mr-concept" class="text-[15px] leading-[1.75] space-y-3.5"></div>
+          </div>
+
+          <div class="arch-elevated border-l-4 p-5 space-y-2.5" style="border-left-color: var(--primary) !important;">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--primary);">2. Rumus & Aturan Penting</h4>
+            <div id="mr-formula" class="text-sm font-mono leading-relaxed space-y-1.5"></div>
+          </div>
+
+          <div class="arch-elevated p-5 space-y-2">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">3. Keterkaitan dengan Alat Peraga & Dunia Nyata</h4>
+            <p id="mr-context" class="text-sm text-[#5F6368] leading-relaxed"></p>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-5">
+          <div class="arch-elevated p-6 space-y-5 h-full flex flex-col justify-between">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between border-b border-[#D6D8DA] pb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5" style="color: var(--primary);">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Contoh Soal Terpandu
+                </span>
+                <span id="mr-example-tag" class="tag-pill text-[11px] font-mono">Sub-Materi 1.1</span>
+              </div>
+
+              <div class="arch-surface px-3.5 py-2.5 text-xs font-mono">
+                <span class="font-bold text-[#5F6368]">Rumus:</span> <span id="mr-applied-formula"></span>
+              </div>
+
+              <div id="mr-example-q" class="arch-surface text-sm font-bold leading-relaxed p-4"></div>
+
+              <div class="space-y-2.5">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Langkah Penyelesaian:</span>
+                <div id="mr-example-sol" class="arch-surface text-sm leading-relaxed space-y-2.5 p-4"></div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-[#D6D8DA] flex items-center justify-between gap-3">
+              <span class="text-xs font-bold text-[#5F6368]">Ingin latihan angka berbeda?</span>
+              <button onclick="generateDynamicSubExample()" class="btn-base btn-secondary text-xs py-1.5 px-3">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Soal Baru
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2.5 pt-5 border-t border-[#E3E5E8]">
+        <button id="mr-prev-btn" onclick="stepMateri(-1)" class="btn-base btn-outline text-xs">← Pelajaran Sebelumnya</button>
+        <span id="mr-counter" class="font-mono text-xs font-bold text-[#5F6368]">Modul 1 dari 9</span>
+        <button id="mr-next-btn" onclick="stepMateri(1)" class="btn-base btn-amber text-xs">Pelajaran Berikutnya →</button>
+      </div>
+    </article>
+
+    <div class="next-step-callout">
+      <div class="space-y-0.5">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--primary);">Panduan Langkah Selanjutnya (Langkah 2 → 3)</span>
+        <h3 class="text-sm sm:text-base font-bold">Selesai membaca konsep & contoh soal? Lihat visualisasi geraknya di Studio Video & Animasi!</h3>
+      </div>
+      <button onclick="markStepAndGo('materi', 'video')" class="btn-base btn-amber text-xs shrink-0">
+        Lanjut ke Langkah 3: Tonton Animasi & Video →
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 3. LAB SIMULASI ==================== -->
+  <section id="sec-simulator" class="section-panel space-y-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#D6D8DA] pb-5">
+      <div class="space-y-1">
+        <span class="tag-pill" style="background: var(--primary-soft); color: var(--primary-soft-text);">Eksplorasi Interaktif • Semua Sub-Materi Bergerak</span>
+        <h2 class="text-2xl sm:text-3xl font-bold">Laboratorium Simulasi Matematika</h2>
+        <p class="text-sm text-[#5F6368]">Ubah parameter percobaan, jalankan simulasi bergerak, dan bandingkan peluang empiris dengan rumus teoretis secara real-time.</p>
+      </div>
+      <div class="self-start">
+        <span id="sim-active-badge" class="tag-pill font-mono text-xs" style="background: var(--primary-soft); color: var(--primary-soft-text);">
+          <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i> Simulasi Aktif: Kelas X
+        </span>
+      </div>
+    </div>
+
+    <!-- SIM 0: KELAS X -->
+    <div id="sim-0" class="sim-panel active space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <article class="arch-surface p-6 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-mono font-bold" style="color: var(--primary);">SUB-MATERI 1.1 • RUANG SAMPEL & PELUANG DASAR</span>
+              <h3 class="font-bold text-base flex items-center gap-2 mt-0.5"><i data-lucide="disc" class="w-4 h-4" style="color: var(--primary);"></i> Roda Putar Peluang (Kustom Juring)</h3>
+            </div>
+            <span id="wheel-theo-badge" class="tag-pill font-mono">Teoretis Merah: 33.3%</span>
+          </div>
+          <div class="arch-elevated flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 text-xs">
+            <span class="font-bold">Atur Juring Merah dari Total 6:</span>
+            <select id="wheel-red-count" onchange="updateWheelConfig()" class="field-input text-xs py-1 px-2.5 font-mono font-bold">
+              <option value="1">1 Merah (1/6 = 16.7%)</option>
+              <option value="2" selected>2 Merah (2/6 = 33.3%)</option>
+              <option value="3">3 Merah (3/6 = 50.0%)</option>
+              <option value="4">4 Merah (4/6 = 66.7%)</option>
+            </select>
+          </div>
+          <div class="rounded-xl bg-[#0F172A] border border-[#D6D8DA] p-5 flex justify-center">
+            <canvas id="wheelCanvas" width="260" height="260" class="w-full max-w-[260px] h-auto"></canvas>
+          </div>
+          <div class="flex flex-wrap justify-center gap-2.5">
+            <button onclick="spinWheel(1)" class="btn-base btn-amber text-xs"><i data-lucide="play" class="w-3.5 h-3.5"></i> Putar 1x</button>
+            <button onclick="spinWheel(25)" class="btn-base btn-secondary text-xs"><i data-lucide="zap" class="w-3.5 h-3.5"></i> Simulasi 25x</button>
+            <button onclick="spinWheel(100)" class="btn-base btn-secondary text-xs"><i data-lucide="fast-forward" class="w-3.5 h-3.5"></i> Simulasi 100x</button>
+            <button onclick="resetWheel()" class="btn-base btn-outline text-xs">Reset</button>
+          </div>
+          <div id="wheel-stats" class="arch-elevated p-3.5 text-xs font-mono leading-relaxed">
+            Total Putaran: 0 | Hasil Terakhir: -
+          </div>
+        </article>
+
+        <article class="arch-surface p-6 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-mono font-bold text-emerald-600">SUB-MATERI 1.2 • PELUANG KEJADIAN SALING LEPAS</span>
+              <h3 class="font-bold text-base flex items-center gap-2 mt-0.5"><i data-lucide="dices" class="w-4 h-4 text-emerald-600"></i> Eksperimen 2 Dadu: A ∩ B = ∅</h3>
+            </div>
+            <span class="tag-pill text-emerald-600 font-mono">P(A∪B) = 12/36</span>
+          </div>
+          <p class="text-sm text-[#5F6368] leading-relaxed">Kejadian A (Jumlah = 7) atau B (Dadu Kembar). Karena jumlah dadu kembar selalu genap, tidak ada irisan: <code>6/36 + 6/36 = 33,3%</code>.</p>
+          <div class="arch-elevated py-9 flex flex-col items-center justify-center gap-4">
+            <div class="flex items-center justify-center gap-8">
+              <div class="die-box" id="die1">1</div>
+              <div class="die-box" id="die2">6</div>
+            </div>
+            <span id="dice-event-tag" class="tag-pill text-xs font-mono">Jumlah: 7 (Kejadian A Terpenuhi!)</span>
+          </div>
+          <div class="flex flex-wrap justify-center gap-2.5">
+            <button onclick="rollDice(1)" class="btn-base btn-amber text-xs"><i data-lucide="dices" class="w-3.5 h-3.5"></i> Lempar Dadu</button>
+            <button onclick="rollDice(50)" class="btn-base btn-secondary text-xs"><i data-lucide="fast-forward" class="w-3.5 h-3.5"></i> Lempar 50x</button>
+            <button onclick="rollDice(200)" class="btn-base btn-secondary text-xs"><i data-lucide="zap" class="w-3.5 h-3.5"></i> Lempar 200x</button>
+            <button onclick="resetDice()" class="btn-base btn-outline text-xs">Reset</button>
+          </div>
+          <div id="dice-stats" class="arch-elevated p-3.5 text-xs font-mono leading-relaxed">
+            Total Lemparan: 0<br>Kejadian Jumlah 7 atau Kembar: 0 (Empiris: 0% vs Teoretis: 33.3%)
+          </div>
+        </article>
+      </div>
+
+      <article class="arch-surface p-6 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E3E5E8] pb-4">
+          <div>
+            <span class="text-[11px] font-mono font-bold text-amber-600">SUB-MATERI 1.3 • PELUANG TIDAK SALING LEPAS</span>
+            <h3 class="font-bold text-base flex items-center gap-2 mt-0.5"><i data-lucide="layers" class="w-4 h-4 text-amber-600"></i> Simulator Undian Kartu & Irisan Himpunan (P(A ∪ B) = P(A) + P(B) − P(A ∩ B))</h3>
+          </div>
+          <span class="tag-pill text-amber-600 font-mono">Teoretis: 28/52 (53.8%)</span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-6 space-y-3">
+            <p class="text-sm text-[#5F6368] leading-relaxed">
+              Ambil kartu acak dari 52 kartu bridge untuk menguji kejadian <strong>A (Kartu Merah = 26)</strong> atau <strong>B (Kartu As = 4)</strong> dengan irisan <strong>A ∩ B (As Merah = 2)</strong> agar tidak terhitung dua kali.
+            </p>
+            <div class="flex flex-wrap gap-2.5">
+              <button onclick="drawNonMutuallyCard(1)" class="btn-base btn-amber text-xs"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Tarik 1 Kartu</button>
+              <button onclick="drawNonMutuallyCard(40)" class="btn-base btn-secondary text-xs"><i data-lucide="zap" class="w-3.5 h-3.5"></i> Simulasi 40x</button>
+              <button onclick="resetNonMutuallyCard()" class="btn-base btn-outline text-xs">Reset</button>
+            </div>
+            <div id="card-overlap-stats" class="arch-elevated p-3.5 text-xs font-mono leading-relaxed">
+              Total Tarikan: 0 | Kartu Terakhir: -<br>
+              Merah atau As: 0 (Empiris: 0.0% vs Teoretis: 53.8%) | Irisan As Merah: 0
+            </div>
+          </div>
+          <div class="lg:col-span-6 rounded-xl bg-[#0F172A] border border-[#D6D8DA] p-3 flex justify-center">
+            <canvas id="vennSimCanvas" width="420" height="210" class="w-full max-w-[420px] h-auto"></canvas>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- SIM 1: KELAS XI -->
+    <div id="sim-1" class="sim-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <article class="arch-surface p-6 sm:p-7 space-y-5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-mono font-bold text-amber-600">SUB-MATERI 2.1 & 2.2 • DIAGRAM PENCAR & REGRESI LINEAR</span>
+              <h3 class="font-bold text-base flex items-center gap-2 mt-0.5"><i data-lucide="scatter-chart" class="w-4 h-4 text-amber-600"></i> Diagram Pencar & Korelasi Pearson (r)</h3>
+            </div>
+            <span class="tag-pill font-mono">Klik Kanvas = Tambah Titik</span>
+          </div>
+          <p class="text-sm text-[#5F6368] leading-relaxed">Klik area grafik untuk menambah titik <code>(x, y)</code> dan amati koefisien korelasi <code>r</code> serta persamaan garis regresi <code>ŷ = a + bx</code>.</p>
+          <div class="rounded-xl bg-[#0F172A] border border-[#D6D8DA] p-4 flex justify-center cursor-crosshair">
+            <canvas id="regCanvas" width="380" height="280" class="w-full max-w-[380px] h-auto touch-manipulation"></canvas>
+          </div>
+          <div class="flex flex-wrap justify-center gap-2">
+            <button onclick="presetRegression('pos')" class="btn-base btn-secondary text-xs">Korelasi Positif (+)</button>
+            <button onclick="presetRegression('neg')" class="btn-base btn-secondary text-xs">Korelasi Negatif (−)</button>
+            <button onclick="animateRegressionStream()" class="btn-base btn-amber text-xs"><i data-lucide="play" class="w-3.5 h-3.5"></i> Alirkan Data</button>
+            <button onclick="clearRegression()" class="btn-base btn-outline text-xs">Hapus</button>
+          </div>
+          <div id="reg-equation" class="arch-elevated p-3.5 text-center font-mono text-xs font-bold text-emerald-600">
+            Persamaan Regresi: ŷ = 0.00 + 0.00x
+          </div>
+          <div class="arch-elevated p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <label class="font-bold flex items-center gap-2">
+              Uji Prediksi saat x =
+              <input type="number" id="reg-predict-x" value="5" min="0" max="20" step="0.5" oninput="drawRegression()" class="field-input w-20 py-1 px-2 font-mono font-bold text-center">
+            </label>
+            <span id="reg-predict-out" class="font-mono font-bold" style="color: var(--primary);">Prediksi ŷ = -</span>
+          </div>
+        </article>
+
+        <article class="arch-surface p-6 sm:p-7 space-y-5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-mono font-bold" style="color: var(--primary);">SUB-MATERI 2.3 • DISTRIBUSI & HUKUM BILANGAN BESAR</span>
+              <h3 class="font-bold text-base flex items-center gap-2 mt-0.5"><i data-lucide="bar-chart-3" class="w-4 h-4" style="color: var(--primary);"></i> Smart Galton Digital (Kurva Lonceng)</h3>
+            </div>
+            <span class="tag-pill font-mono">Binomial → Normal</span>
+          </div>
+          <p class="text-sm text-[#5F6368] leading-relaxed">Kembaran digital alat peraga fisik <em>Smart Galton</em>. Bola memantul melewati 8 baris paku (<code>μ = n·p = 4</code>) dan memusat membentuk kurva distribusi normal.</p>
+          <div class="rounded-xl bg-[#0F172A] border border-[#D6D8DA] p-4 flex justify-center">
+            <canvas id="galtonCanvas" width="380" height="280" class="w-full max-w-[380px] h-auto"></canvas>
+          </div>
+          <div class="flex flex-wrap justify-center gap-2.5">
+            <button onclick="dropGaltonBalls(15)" class="btn-base btn-amber text-xs">Jatuhkan 15 Bola</button>
+            <button onclick="dropGaltonBalls(100)" class="btn-base btn-secondary text-xs">Jatuhkan 100 Bola</button>
+            <button onclick="dropGaltonBalls(250)" class="btn-base btn-secondary text-xs">Jatuhkan 250 Bola</button>
+            <button onclick="resetGalton()" class="btn-base btn-outline text-xs">Bersihkan</button>
+          </div>
+          <p id="galton-info" class="arch-elevated p-3 text-center font-mono text-xs font-bold">Total Bola Dijatuhkan: 0 | Rata-Rata Empiris: - (Teoretis μ = 4.00)</p>
+        </article>
+      </div>
+    </div>
+
+    <!-- SIM 2: KELAS XII -->
+    <div id="sim-2" class="sim-panel hidden space-y-6">
+      <article class="arch-surface p-6 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E3E5E8] pb-4">
+          <div>
+            <span class="text-[11px] font-mono font-bold" style="color: var(--primary);">SUB-MATERI 3.1 • ATURAN PENGISIAN TEMPAT (PERKALIAN)</span>
+            <h3 class="font-bold text-base flex items-center gap-2 mt-0.5"><i data-lucide="grid" class="w-4 h-4" style="color: var(--primary);"></i> Simulator Filling Slots Kode PIN</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="slot-digits" onchange="animateFillingSlots()" class="field-input text-xs py-1.5">
+              <option value="4">4 Angka Tersedia (1–4)</option>
+              <option value="5" selected>5 Angka Tersedia (1–5)</option>
+              <option value="6">6 Angka Tersedia (1–6)</option>
+            </select>
+            <select id="slot-repeat" onchange="animateFillingSlots()" class="field-input text-xs py-1.5">
+              <option value="no" selected>Tanpa Pengulangan</option>
+              <option value="yes">Boleh Berulang</option>
+            </select>
+            <button onclick="animateFillingSlots()" class="btn-base btn-amber text-xs"><i data-lucide="play" class="w-3.5 h-3.5"></i> Simulasikan Slot</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-7 rounded-xl bg-[#0F172A] border border-[#D6D8DA] p-3 flex justify-center">
+            <canvas id="slotSimCanvas" width="440" height="175" class="w-full max-w-[440px] h-auto"></canvas>
+          </div>
+          <div id="slot-sim-info" class="lg:col-span-5 arch-elevated p-4 text-xs font-mono leading-relaxed space-y-1.5"></div>
+        </div>
+      </article>
+
+      <article class="arch-surface p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E3E5E8] pb-5">
+          <div>
+            <span class="text-[11px] font-mono font-bold text-emerald-600">SUB-MATERI 3.2 • PERMUTASI P(n,r) VS KOMBINASI C(n,r)</span>
+            <h3 class="font-bold text-lg flex items-center gap-2 mt-0.5"><i data-lucide="layers" class="w-4 h-4 text-emerald-600"></i> Combo Box Digital: Urutan Diperhatikan vs Diabaikan</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="text-xs font-bold text-[#5F6368] flex items-center gap-2">
+              Total (n):
+              <select id="comb-n" onchange="renderCombinatorics()" class="field-input text-xs py-1.5">
+                <option value="3">3 Bola (A-C)</option>
+                <option value="4" selected>4 Bola (A-D)</option>
+                <option value="5">5 Bola (A-E)</option>
+              </select>
+            </label>
+            <label class="text-xs font-bold text-[#5F6368] flex items-center gap-2">
+              Diambil (r):
+              <select id="comb-r" onchange="renderCombinatorics()" class="field-input text-xs py-1.5">
+                <option value="2" selected>2 Bola</option>
+                <option value="3">3 Bola</option>
+              </select>
+            </label>
+            <button onclick="renderCombinatorics()" class="btn-base btn-secondary text-xs"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Ulangi Animasi</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold" style="color: var(--primary);">Permutasi P(n, r) — Urutan Penting</span>
+              <span id="perm-formula" class="font-mono text-xs font-bold"></span>
+            </div>
+            <div id="perm-stage" class="arch-elevated min-h-[150px] border-2 border-dashed p-4 flex flex-wrap gap-2 content-start"></div>
+          </div>
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-emerald-600">Kombinasi C(n, r) — Urutan Diabaikan</span>
+              <span id="comb-formula" class="font-mono text-xs font-bold"></span>
+            </div>
+            <div id="comb-stage" class="arch-elevated min-h-[150px] border-2 border-dashed p-4 flex flex-wrap gap-2 content-start"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="arch-surface p-6 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E3E5E8] pb-4">
+          <div>
+            <span class="text-[11px] font-mono font-bold text-amber-600">SUB-MATERI 3.3 • PELUANG KEJADIAN BERSYARAT P(A | B)</span>
+            <h3 class="font-bold text-base flex items-center gap-2 mt-0.5"><i data-lucide="git-branch" class="w-4 h-4 text-amber-600"></i> Simulator Pengambilan 2 Bola Tanpa Pengembalian</h3>
+          </div>
+          <span class="tag-pill text-amber-600 font-mono">Kotak: 5 Merah + 3 Putih</span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 space-y-3">
+            <p class="text-sm text-[#5F6368] leading-relaxed">
+              Amati penyempitan ruang sampel setelah pengambilan bola pertama <strong>tanpa dikembalikan</strong>. Peluang terambil Merah lalu Putih: <code>P(M₁ ∩ P₂) = (5/8) × (3/7) = 15/56 (26.8%)</code>.
+            </p>
+            <div class="flex flex-wrap gap-2.5">
+              <button onclick="runConditionalDraw(1)" class="btn-base btn-amber text-xs"><i data-lucide="play" class="w-3.5 h-3.5"></i> Ambil 2 Bola</button>
+              <button onclick="runConditionalDraw(50)" class="btn-base btn-secondary text-xs"><i data-lucide="fast-forward" class="w-3.5 h-3.5"></i> Simulasi 50x</button>
+              <button onclick="resetConditionalDraw()" class="btn-base btn-outline text-xs">Reset</button>
+            </div>
+            <div id="cond-sim-stats" class="arch-elevated p-3.5 text-xs font-mono leading-relaxed">
+              Percobaan: 0 | Hasil Terakhir: -<br>
+              Merah lalu Putih: 0 (Empiris: 0.0% vs Teoretis: 26.8%)
+            </div>
+          </div>
+          <div class="lg:col-span-6 rounded-xl bg-[#0F172A] border border-[#D6D8DA] p-3 flex justify-center">
+            <canvas id="condSimCanvas" width="420" height="195" class="w-full max-w-[420px] h-auto"></canvas>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="next-step-callout">
+      <div class="space-y-0.5">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--primary);">Panduan Langkah Selanjutnya (Langkah 4 → 5)</span>
+        <h3 class="text-sm sm:text-base font-bold">Sudah membuktikan peluang & regresi secara visual? Uji logikamu di Misi Pemecah Brankas!</h3>
+      </div>
+      <button onclick="markStepAndGo('simulator', 'game')" class="btn-base btn-amber text-xs shrink-0">
+        Lanjut ke Langkah 5: Misi Brankas →
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 4. STUDIO VIDEO & ANIMASI ==================== -->
+  <section id="sec-video" class="section-panel space-y-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#D6D8DA] pb-5">
+      <div class="space-y-1">
+        <span class="tag-pill" style="background: var(--primary-soft); color: var(--primary-soft-text);">Pelajaran Video & Animasi</span>
+        <h2 class="text-2xl sm:text-3xl font-bold">Studio Video & Animasi Konsep</h2>
+      </div>
+      <div class="self-start">
+        <span id="video-active-badge" class="tag-pill font-mono text-xs" style="background: var(--primary-soft); color: var(--primary-soft-text);">
+          <i data-lucide="clapperboard" class="w-3.5 h-3.5"></i> Modul Video: Kelas X (3 Materi)
+        </span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <aside class="lg:col-span-4 arch-surface p-5 space-y-4">
+        <h3 id="vlist-title" class="text-xs font-extrabold uppercase tracking-wider text-[#5F6368] px-1">Daftar Pelajaran Kelas X</h3>
+        <div id="vtopic-list" class="space-y-2"></div>
+        <div class="arch-elevated p-4 text-xs leading-relaxed">
+          <strong style="color: var(--primary);">Info Belajar:</strong> Animasi interaktif berjalan langsung secara offline. Video penjelasan YouTube juga diputar langsung di dalam halaman tanpa perlu keluar ke aplikasi YouTube.
+        </div>
+      </aside>
+
+      <article class="lg:col-span-8 arch-surface p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E3E5E8] pb-4">
+          <div class="space-y-1.5">
+            <span id="active-vbadge" class="tag-pill font-mono" style="background: var(--primary-soft); color: var(--primary-soft-text);">KELAS X • SUB-MATERI 1.1</span>
+            <h3 id="active-vtitle" class="ka-serif text-xl sm:text-2xl font-bold">Konsep Ruang Sampel & Peluang Dasar</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-toggle-anim" onclick="toggleStoryAnimPause()" class="btn-base btn-secondary text-xs">
+              <i data-lucide="pause" class="w-3.5 h-3.5"></i> <span>Jeda Animasi</span>
+            </button>
+            <button onclick="restartStoryAnim()" class="btn-base btn-outline text-xs">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Ulangi
+            </button>
+          </div>
+        </div>
+
+        <p id="active-vdesc" class="text-sm text-[#5F6368] leading-relaxed"></p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="space-y-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5" style="color: var(--primary);">
+              <i data-lucide="play" class="w-3.5 h-3.5"></i> 1. Animasi Konsep Visual
+            </span>
+            <div class="rounded-xl bg-[#0F172A] border border-[#D6D8DA] p-2.5 flex justify-center">
+              <canvas id="storyCanvas" width="360" height="220" class="w-full h-auto rounded"></canvas>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5" style="color: var(--primary);">
+              <i data-lucide="video" class="w-3.5 h-3.5"></i> 2. Video Penjelasan Materi (Pemutar Langsung)
+            </span>
+            <div id="teacher-yt-editor" class="hidden space-y-2">
+              <div class="flex flex-wrap sm:flex-nowrap gap-2">
+                <input type="text" id="yt-input" placeholder="Tempel tautan YouTube materi ini..." class="field-input flex-1 text-xs">
+                <button onclick="saveAndLoadYoutube()" class="btn-base btn-amber text-xs px-3.5">Simpan</button>
+                <button onclick="removeYoutubeVideo()" title="Hapus Video Sub-Materi Ini" class="btn-base btn-outline text-xs px-2.5 text-red-600 border-red-300">Hapus</button>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-[#5F6368] px-0.5">
+                <span id="yt-sync-status" class="font-mono text-emerald-600 font-bold">● Penyimpanan Lokal Aktif</span>
+                <button onclick="navTo('teacher-admin')" class="hover:underline font-bold" style="color: var(--primary);">Atur Sinkronisasi Cloud →</button>
+              </div>
+            </div>
+            <div id="yt-frame-wrap" class="arch-elevated min-h-[240px] sm:min-h-[260px] flex items-center justify-center overflow-hidden p-2 text-center">
+              <div class="space-y-1 p-3">
+                <i data-lucide="youtube" class="w-7 h-7 text-[#5F6368] mx-auto mb-1"></i>
+                <p class="text-xs font-bold">Slot Video Sub-Materi</p>
+                <p class="text-[11px] text-[#5F6368]">Tautan video pembelajaran akan tampil dan diputar langsung di sini.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="active-vformula" class="arch-elevated border-l-4 p-4 text-xs sm:text-sm leading-relaxed" style="border-left-color: var(--primary) !important;"></div>
+
+        <details open class="arch-elevated p-5 group">
+          <summary class="cursor-pointer text-sm font-bold flex items-center justify-between" style="color: var(--primary);">
+            <span>📖 Ringkasan Materi, Rumus & Contoh Soal Pelajaran Ini</span>
+            <span class="text-xs font-mono">Buka / Tutup</span>
+          </summary>
+          <div id="active-vfullmateri" class="mt-4 pt-4 border-t border-[#D6D8DA] text-sm space-y-3.5 leading-relaxed"></div>
+        </details>
+      </article>
+    </div>
+
+    <div class="next-step-callout">
+      <div class="space-y-0.5">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--primary);">Panduan Langkah Selanjutnya (Langkah 3 → 4)</span>
+        <h3 class="text-sm sm:text-base font-bold">Sudah paham lewat animasi & video? Sekarang coba eksperimen langsung di Lab Simulasi!</h3>
+      </div>
+      <button onclick="markStepAndGo('video', 'simulator')" class="btn-base btn-amber text-xs shrink-0">
+        Lanjut ke Langkah 4: Praktik Lab Simulasi →
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 5. GAME BRANKAS ==================== -->
+  <section id="sec-game" class="section-panel">
+    <div class="max-w-2xl mx-auto arch-surface ka-unit-card p-6 sm:p-10 text-center space-y-6">
+      <div class="space-y-2">
+        <span class="tag-pill text-emerald-600">Tantangan Penalaran</span>
+        <h2 class="text-2xl sm:text-3xl font-bold">VAULT BREAKER: Misi Pemecah Brankas</h2>
+        <p class="text-sm text-[#5F6368] max-w-lg mx-auto leading-relaxed">Pecahkan kombinasi 3 digit kode brankas menggunakan penalaran peluang, regresi linear, dan kombinatorika.</p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 arch-elevated p-3.5 font-mono text-xs">
+        <div>Level: <strong id="game-level" style="color: var(--primary);">1 / 3</strong></div>
+        <div>Skor: <strong id="game-score" class="text-emerald-600">0</strong></div>
+        <div>Kesempatan: <strong id="game-tries" class="text-amber-600">5</strong></div>
+      </div>
+
+      <div id="game-clue-box" class="arch-elevated p-5 text-left text-sm leading-relaxed"></div>
+
+      <div class="flex justify-center gap-3 sm:gap-5 py-3">
+        <div class="w-20 sm:w-24 arch-elevated p-2.5 flex flex-col items-center gap-1.5">
+          <button onclick="changeDial(0, 1)" aria-label="Tambah digit 1" class="btn-base btn-secondary w-full py-1 text-xs">▲</button>
+          <span id="dial-0" class="font-mono text-3xl font-extrabold py-1" style="color: var(--primary);">0</span>
+          <button onclick="changeDial(0, -1)" aria-label="Kurangi digit 1" class="btn-base btn-secondary w-full py-1 text-xs">▼</button>
+        </div>
+        <div class="w-20 sm:w-24 arch-elevated p-2.5 flex flex-col items-center gap-1.5">
+          <button onclick="changeDial(1, 1)" aria-label="Tambah digit 2" class="btn-base btn-secondary w-full py-1 text-xs">▲</button>
+          <span id="dial-1" class="font-mono text-3xl font-extrabold py-1" style="color: var(--primary);">0</span>
+          <button onclick="changeDial(1, -1)" aria-label="Kurangi digit 2" class="btn-base btn-secondary w-full py-1 text-xs">▼</button>
+        </div>
+        <div class="w-20 sm:w-24 arch-elevated p-2.5 flex flex-col items-center gap-1.5">
+          <button onclick="changeDial(2, 1)" aria-label="Tambah digit 3" class="btn-base btn-secondary w-full py-1 text-xs">▲</button>
+          <span id="dial-2" class="font-mono text-3xl font-extrabold py-1" style="color: var(--primary);">0</span>
+          <button onclick="changeDial(2, -1)" aria-label="Kurangi digit 3" class="btn-base btn-secondary w-full py-1 text-xs">▼</button>
+        </div>
+      </div>
+
+      <div id="game-feedback" class="min-h-[24px] text-sm font-bold"></div>
+
+      <div class="flex flex-wrap justify-center gap-3">
+        <button onclick="checkVault()" class="btn-base btn-amber"><i data-lucide="unlock" class="w-4 h-4"></i> Periksa Kode</button>
+        <button onclick="initGame()" class="btn-base btn-secondary"><i data-lucide="shuffle" class="w-4 h-4"></i> Soal Brankas Baru</button>
+      </div>
+    </div>
+
+    <div class="max-w-2xl mx-auto mt-6 next-step-callout">
+      <div class="space-y-0.5 text-left">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--primary);">Langkah Terakhir (Langkah 5 → 6)</span>
+        <h3 class="text-sm font-bold">Siap mengukur pemahaman akhir dan mencetak Sertifikat Kelulusan?</h3>
+      </div>
+      <button onclick="markStepAndGo('game', 'kuis')" class="btn-base btn-amber text-xs shrink-0">
+        Lanjut ke Langkah 6: Kuis & Sertifikat →
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 6. KUIS & LATIHAN PENGUASAAN ==================== -->
+  <section id="sec-kuis" class="section-panel space-y-8">
+    <div class="max-w-3xl mx-auto arch-surface ka-unit-card p-6 sm:p-9 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E3E5E8] pb-5">
+        <div>
+          <span class="tag-pill mb-1.5" style="background: var(--primary-soft); color: var(--primary-soft-text);">Latihan Penguasaan • Soal Otomatis Terganti</span>
+          <h2 class="text-2xl font-bold">Tantangan Kuis & Sertifikat</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="quiz-session-badge" class="tag-pill text-emerald-600 font-mono text-xs">
+            Sesi Acak Otomatis #1
+          </span>
+          <button type="button" onclick="autoPrepareFreshQuiz()" class="btn-base btn-secondary text-xs py-1.5 px-3">
+            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Acak Soal Baru
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-setup-box" class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 arch-elevated p-4">
+        <input type="text" id="student-name" placeholder="Nama Lengkap Peserta Didik..." class="field-input w-full sm:flex-1 sm:min-w-[200px]">
+        <span id="quiz-locked-grade-badge" class="tag-pill py-2 px-3 text-xs" style="background: var(--primary-soft); color: var(--primary-soft-text);">Khusus Kelas X</span>
+        <select id="quiz-grade" onchange="syncQuizSubtopicOptions()" class="field-input hidden">
+          <option value="ALL">Semua Jenjang (X, XI & XII)</option>
+          <option value="X">Khusus Kelas X</option>
+          <option value="XI">Khusus Kelas XI</option>
+          <option value="XII">Khusus Kelas XII</option>
+        </select>
+        <select id="quiz-subtopic" onchange="autoPrepareFreshQuiz()" class="field-input text-xs">
+          <option value="ALL">Semua Sub-Materi</option>
+          <option value="1.1" data-g="X">1.1 Ruang Sampel & Peluang Dasar</option>
+          <option value="1.2" data-g="X">1.2 Peluang Saling Lepas</option>
+          <option value="1.3" data-g="X">1.3 Peluang Tidak Saling Lepas</option>
+          <option value="2.1" data-g="XI">2.1 Diagram Pencar & Korelasi</option>
+          <option value="2.2" data-g="XI">2.2 Garis Regresi Linear</option>
+          <option value="2.3" data-g="XI">2.3 Distribusi & Hukum Bilangan Besar</option>
+          <option value="3.1" data-g="XII">3.1 Aturan Pengisian Tempat</option>
+          <option value="3.2" data-g="XII">3.2 Permutasi vs Kombinasi</option>
+          <option value="3.3" data-g="XII">3.3 Peluang Kejadian Bersyarat</option>
+        </select>
+        <button onclick="startQuiz(true)" class="btn-base btn-amber">Mulai Latihan</button>
+      </div>
+
+      <div id="quiz-body" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+          <span id="q-progress" class="tag-pill">Soal 1 / 6</span>
+          <div class="flex items-center gap-3">
+            <span id="q-timer" class="tag-pill" style="background: var(--primary-soft); color: var(--primary-soft-text);">⏱ 00:00</span>
+            <span id="q-score-live" class="text-emerald-600 font-bold">Poin: 0</span>
+          </div>
+        </div>
+        <div class="arch-surface p-6 space-y-4">
+          <h3 id="q-text" class="text-base sm:text-lg font-bold leading-relaxed"></h3>
+          <div id="q-options" class="space-y-2.5"></div>
+          <div id="q-explain" class="hidden arch-elevated border-l-4 p-4 text-sm leading-relaxed" style="border-left-color: var(--primary) !important;"></div>
+        </div>
+        <div class="flex justify-end">
+          <button id="btn-next-q" onclick="nextQuestion()" class="hidden btn-base btn-amber">Pertanyaan Berikutnya →</button>
+        </div>
+      </div>
+
+      <div id="quiz-result" class="hidden space-y-6 text-center">
+        <div class="arch-surface border-2 p-8 sm:p-10 space-y-3.5 shadow-md" style="border-color: var(--primary) !important;">
+          <span class="tag-pill" style="background: var(--primary-soft); color: var(--primary-soft-text);">SERTIFIKAT PENGUASAAN</span>
+          <h3 class="text-xl font-black">PROBAVERSE SMA ACADEMY</h3>
+          <p class="text-xs text-[#5F6368]">Diberikan kepada:</p>
+          <div id="cert-name" class="ka-serif text-2xl sm:text-3xl font-bold" style="color: var(--primary);">Peserta Didik</div>
+          <p class="text-xs sm:text-sm text-[#5F6368] max-w-md mx-auto leading-relaxed">Telah menyelesaikan tantangan penguasaan <span id="cert-topic-label" class="font-bold">Peluang, Statistika & Kombinatorika</span> dengan skor akhir:</p>
+          <div id="cert-score" class="text-5xl font-mono font-extrabold text-emerald-600 py-1">100</div>
+          <div id="cert-duration" class="text-xs font-mono font-bold" style="color: var(--primary);"></div>
+          <div id="cert-date" class="text-xs font-mono text-[#5F6368]"></div>
+          <p class="text-xs text-[#5F6368] pt-3 border-t border-[#E3E5E8]">Fadhilla Putri Amalia Rosanita Tambunan (NIM 250504001) • Universitas Samudra</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="startQuiz(true)" class="btn-base btn-outline">Latihan Lagi (Soal Baru)</button>
+          <button onclick="downloadCertificatePNG()" class="btn-base btn-amber">
+            <i data-lucide="download" class="w-4 h-4"></i> Unduh Sertifikat (PNG)
+          </button>
+        </div>
+
+        <div class="text-left arch-elevated p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-[#D6D8DA] pb-2.5">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--primary);">Tinjauan Jawaban & Pembahasan</h4>
+            <span id="quiz-review-summary" class="text-xs font-mono font-bold"></span>
+          </div>
+          <div id="quiz-review-list" class="space-y-2.5 max-h-[320px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. MENU KHUSUS GURU ==================== -->
+  <section id="sec-teacher-admin" class="section-panel space-y-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#D6D8DA] pb-5">
+      <div class="space-y-1">
+        <span class="tag-pill" style="background: var(--primary-soft); color: var(--primary-soft-text);">Panel Eksklusif Pengajar & Monitoring</span>
+        <h2 class="text-2xl sm:text-3xl font-bold">Data Siswa, Monitoring Progres, Log Aktivitas & Rekap Nilai</h2>
+        <p class="text-sm text-[#5F6368] max-w-2xl">Pantau daftar nama siswa yang mengakses aplikasi, kelas, waktu akses, persentase progres belajar, rekap nilai kuis, serta kelola bank soal.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="pullAllFromCloud()" class="btn-base btn-secondary text-xs">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Segarkan Data
+        </button>
+        <button onclick="exportMonitoringCSV()" class="btn-base btn-amber text-xs">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i> Ekspor Data & Nilai (CSV)
+        </button>
+        <button onclick="clearAllMonitoringData()" class="btn-base btn-outline text-xs text-red-600 border-red-200">Reset Semua Data</button>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 p-1.5 rounded-xl arch-surface">
+      <button id="gtab-btn-monitoring" onclick="switchGuruTab('monitoring')" class="btn-base btn-amber text-xs py-2 px-4">
+        <i data-lucide="users" class="w-3.5 h-3.5"></i> Data Siswa & Monitoring Progres
+      </button>
+      <button id="gtab-btn-logs" onclick="switchGuruTab('logs')" class="btn-base btn-secondary text-xs py-2 px-4">
+        <i data-lucide="activity" class="w-3.5 h-3.5"></i> Log Aktivitas Akses
+      </button>
+      <button id="gtab-btn-scores" onclick="switchGuruTab('scores')" class="btn-base btn-secondary text-xs py-2 px-4">
+        <i data-lucide="award" class="w-3.5 h-3.5"></i> Rekap Nilai Kuis
+      </button>
+      <button id="gtab-btn-banksoal" onclick="switchGuruTab('banksoal')" class="btn-base btn-secondary text-xs py-2 px-4">
+        <i data-lucide="file-plus-2" class="w-3.5 h-3.5"></i> Manajemen Bank Soal
+      </button>
+    </div>
+
+    <div id="gtab-panel-monitoring" class="arch-surface p-6 sm:p-7 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E3E5E8] pb-4">
+        <div>
+          <h3 class="text-base font-bold flex items-center gap-2">
+            <i data-lucide="monitor-check" class="w-4 h-4" style="color: var(--primary);"></i> Daftar Data Siswa & Monitoring Progres Belajar
+          </h3>
+          <p class="text-xs text-[#5F6368] mt-0.5">Menampilkan setiap siswa yang masuk, rombel kelas, waktu akses terakhir, aktivitas terakhir, dan persentase penyelesaian materi.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="filter-monitoring-class" onchange="renderTeacherPanel()" class="field-input text-xs py-1.5">
+            <option value="ALL">Semua Kelas (X, XI, XII)</option>
+            <option value="X">Khusus Kelas X</option>
+            <option value="XI">Khusus Kelas XI</option>
+            <option value="XII">Khusus Kelas XII</option>
+          </select>
+          <span id="monitoring-student-total" class="tag-pill font-mono text-xs" style="background: var(--primary-soft); color: var(--primary-soft-text);">0 Siswa Aktif</span>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-lg border border-[#D6D8DA] max-h-[440px] overflow-y-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-[#F7F8FA] text-[#5F6368] font-bold uppercase sticky top-0 border-b border-[#D6D8DA]">
+            <tr>
+              <th class="p-3">No</th>
+              <th class="p-3">Nama Lengkap Siswa</th>
+              <th class="p-3">Kelas</th>
+              <th class="p-3">Waktu Akses Terakhir</th>
+              <th class="p-3">Aktivitas Terakhir</th>
+              <th class="p-3">Progres Belajar</th>
+              <th class="p-3">Skor Kuis</th>
+            </tr>
+          </thead>
+          <tbody id="monitoring-student-tbody" class="divide-y divide-[#E3E5E8] bg-white"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="gtab-panel-logs" class="hidden arch-surface p-6 sm:p-7 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E3E5E8] pb-4">
+        <div>
+          <h3 class="text-base font-bold flex items-center gap-2">
+            <i data-lucide="history" class="w-4 h-4 text-emerald-600"></i> Log Aktivitas Akses Siswa
+          </h3>
+          <p class="text-xs text-[#5F6368] mt-0.5">Catatan kronologis setiap aksi siswa saat membuka modul materi, video animasi, simulasi, maupun kuis.</p>
+        </div>
+        <span id="log-activity-count" class="tag-pill text-emerald-600 font-mono text-xs">0 Aktivitas</span>
+      </div>
+
+      <div class="overflow-x-auto rounded-lg border border-[#D6D8DA] max-h-[440px] overflow-y-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-[#F7F8FA] text-[#5F6368] font-bold uppercase sticky top-0 border-b border-[#D6D8DA]">
+            <tr>
+              <th class="p-3">Waktu Akses</th>
+              <th class="p-3">Nama Siswa</th>
+              <th class="p-3">Kelas</th>
+              <th class="p-3">Aktivitas / Menu</th>
+              <th class="p-3">Keterangan</th>
+              <th class="p-3">Progres</th>
+            </tr>
+          </thead>
+          <tbody id="activity-log-tbody" class="divide-y divide-[#E3E5E8] bg-white"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="arch-surface border-l-4 p-5 sm:p-6 space-y-4" style="border-left-color: var(--primary) !important;">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="tag-pill text-[11px]" style="background: var(--primary-soft); color: var(--primary-soft-text);">Sinkronisasi Real-Time Guru → Siswa</span>
+            <span id="cloud-badge-status" class="tag-pill text-[11px]">Mode Lokal</span>
+          </div>
+          <h3 class="text-base font-bold">Koneksi Database Cloud (Firebase Realtime Database)</h3>
+          <p class="text-xs text-[#5F6368] leading-relaxed">
+            Hubungkan URL <strong>Firebase Realtime Database</strong> agar setiap pembaruan <strong>Link Video YouTube</strong> dan <strong>Soal Kustom</strong> langsung tampil di seluruh perangkat siswa secara otomatis.
+          </p>
+        </div>
+        <button onclick="toggleFirebaseGuide()" class="btn-base btn-outline text-xs shrink-0">
+          <i data-lucide="help-circle" class="w-3.5 h-3.5"></i> Panduan URL Firebase
+        </button>
+      </div>
+
+      <div id="firebase-guide-box" class="hidden arch-elevated p-4 text-xs space-y-1.5 leading-relaxed">
+        <div class="font-bold" style="color: var(--primary);">Langkah Cepat Mendapatkan URL Firebase Gratis:</div>
+        <ol class="list-decimal pl-5 space-y-1">
+          <li>Buka <a href="https://console.firebase.google.com" target="_blank" rel="noopener" class="underline font-bold" style="color: var(--primary);">console.firebase.google.com</a> dan login dengan akun Google.</li>
+          <li>Klik <strong>Create a project</strong> → masuk dasbor proyek → pilih <strong>Build → Realtime Database</strong> → klik <strong>Create Database</strong> → pilih <strong>Start in test mode</strong>.</li>
+          <li>Salin URL database di bagian atas dan tempel di kolom berikut.</li>
+        </ol>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <input type="url" id="firebase-db-url" placeholder="Tempel URL Firebase (contoh: https://namaprojek-default-rtdb.firebaseio.com)" class="field-input flex-1 text-xs font-mono">
+        <button onclick="saveFirebaseConfig()" class="btn-base btn-amber text-xs px-4">
+          <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i> Hubungkan & Sinkronkan
+        </button>
+        <button onclick="seedInitialDatabase()" class="btn-base btn-secondary text-xs px-3.5">
+          <i data-lucide="database" class="w-3.5 h-3.5"></i> Isi Struktur DB
+        </button>
+        <button onclick="disconnectFirebase()" class="btn-base btn-outline text-xs px-3">Putuskan</button>
+      </div>
+    </div>
+
+    <div id="gtab-panel-scores-bank" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div id="gtab-card-banksoal" class="lg:col-span-6 arch-surface p-6 sm:p-7 space-y-4">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider flex items-center gap-2" style="color: var(--primary);">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i> Buat Soal Latihan Tambahan
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#5F6368] mb-1">Jenjang Kelas</label>
+            <select id="t-q-grade" class="field-input w-full text-xs">
+              <option value="X">Kelas X</option>
+              <option value="XI">Kelas XI</option>
+              <option value="XII">Kelas XII</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#5F6368] mb-1">Kode Sub-Materi</label>
+            <select id="t-q-sub" class="field-input w-full text-xs">
+              <option value="1.1">1.1 Ruang Sampel & Peluang Dasar</option>
+              <option value="1.2">1.2 Peluang Saling Lepas</option>
+              <option value="1.3">1.3 Peluang Tidak Saling Lepas</option>
+              <option value="2.1">2.1 Diagram Pencar & Korelasi</option>
+              <option value="2.2">2.2 Garis Regresi Linear</option>
+              <option value="2.3">2.3 Distribusi & Hukum Bilangan Besar</option>
+              <option value="3.1">3.1 Aturan Pengisian Tempat</option>
+              <option value="3.2">3.2 Permutasi vs Kombinasi</option>
+              <option value="3.3">3.3 Peluang Kejadian Bersyarat</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#5F6368] mb-1">Teks Pertanyaan</label>
+          <textarea id="t-q-text" rows="2" placeholder="Tulis pertanyaan soal baru di sini..." class="field-input w-full text-xs"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input type="text" id="t-q-correct" placeholder="✓ Jawaban Benar" class="field-input text-xs border-emerald-500">
+          <input type="text" id="t-q-w1" placeholder="✕ Pengecoh 1" class="field-input text-xs">
+          <input type="text" id="t-q-w2" placeholder="✕ Pengecoh 2" class="field-input text-xs">
+          <input type="text" id="t-q-w3" placeholder="✕ Pengecoh 3" class="field-input text-xs">
+        </div>
+        <input type="text" id="t-q-explain" placeholder="Pembahasan langkah penyelesaian..." class="field-input w-full text-xs">
+        <button onclick="addTeacherQuestion()" class="btn-base btn-amber text-xs w-full py-2.5">
+          <i data-lucide="save" class="w-3.5 h-3.5"></i> Simpan ke Bank Soal Siswa
+        </button>
+
+        <div class="pt-3 border-t border-[#E3E5E8] space-y-2">
+          <div class="text-xs font-bold">Daftar Soal Buatan Guru:</div>
+          <div id="t-custom-list" class="space-y-2 max-h-[240px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <div id="gtab-card-scores" class="lg:col-span-6 arch-surface p-6 sm:p-7 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 flex items-center gap-2">
+            <i data-lucide="bar-chart-2" class="w-4 h-4"></i> Laporan Skor Evaluasi Siswa
+          </h3>
+          <span id="teacher-score-count" class="tag-pill font-mono text-[11px]">0 Data</span>
+        </div>
+        <p class="text-xs text-[#5F6368]">Setiap siswa yang menyelesaikan Tantangan Kuis akan otomatis tercatat pada tabel laporan berikut.</p>
+        <div class="overflow-x-auto rounded-lg border border-[#D6D8DA] max-h-[460px] overflow-y-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-[#F7F8FA] text-[#5F6368] font-bold uppercase sticky top-0 border-b border-[#D6D8DA]">
+              <tr>
+                <th class="p-3">Nama & Kelas</th>
+                <th class="p-3">Kursus</th>
+                <th class="p-3">Skor</th>
+                <th class="p-3">Waktu</th>
+              </tr>
+            </thead>
+            <tbody id="teacher-score-tbody" class="divide-y divide-[#E3E5E8] bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ==================== PRESENTATION MODAL OVERLAY ==================== -->
+<div id="presentation-overlay" role="dialog" aria-modal="true" class="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md hidden flex-col justify-between p-4 sm:p-8">
+  <div class="max-w-5xl w-full mx-auto flex items-center justify-between">
+    <span class="tag-pill font-mono" style="background: var(--primary); color: #fff;">MODE PRESENTASI KELAS • PROBAVERSE SMA</span>
+    <button onclick="closePresentation()" class="btn-base bg-white text-slate-900 text-xs">✕ Keluar</button>
+  </div>
+
+  <div id="slide-content" class="max-w-5xl w-full mx-auto my-auto theme-card p-6 sm:p-10 lg:p-12 min-h-[300px] sm:min-h-[420px] flex flex-col justify-center overflow-y-auto max-h-[72vh] shadow-2xl"></div>
+
+  <div class="max-w-5xl w-full mx-auto flex items-center justify-between">
+    <button onclick="changeSlide(-1)" class="btn-base bg-white text-slate-900 text-xs sm:text-sm">← Sebelumnya</button>
+    <span id="slide-indicator" class="font-mono text-xs sm:text-sm text-white font-bold">Slide 1 / 6</span>
+    <button onclick="changeSlide(1)" class="btn-base btn-amber text-xs sm:text-sm">Selanjutnya →</button>
+  </div>
+</div>
+
+<!-- ==================== MODAL PANDUAN LKPD & ALAT PERAGA FISIK ==================== -->
+<div id="lkpd-drawer-overlay" role="dialog" aria-modal="true" aria-labelledby="lkpd-title" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4 sm:p-6 overflow-y-auto">
+  <div class="max-w-3xl w-full theme-card p-6 sm:p-8 space-y-6 shadow-2xl my-auto">
+    <div class="flex items-start justify-between gap-4 border-b border-[#E3E5E8] pb-4">
+      <div class="space-y-1">
+        <span class="tag-pill text-[11px]" style="background: var(--primary-soft); color: var(--primary-soft-text);">Panduan Praktikum Terpadu</span>
+        <h3 id="lkpd-title" class="text-xl sm:text-2xl font-bold">Panduan LKPD & Praktikum Alat Peraga Fisik</h3>
+        <p class="text-xs text-[#5F6368]">Integrasi eksperimen langsung menggunakan papan <strong>Smart Galton</strong> & <strong>Combo Box</strong> dengan simulator digital PROBAVERSE.</p>
+      </div>
+      <button onclick="closeLkpdModal()" aria-label="Tutup Panduan" class="btn-base btn-outline text-xs px-3 py-1.5">✕ Tutup</button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
+      <div class="arch-elevated p-4 space-y-2">
+        <div class="font-extrabold uppercase" style="color: var(--primary);">1. Eksperimen Smart Galton (Kelas X & XI)</div>
+        <ol class="list-decimal pl-4 space-y-1.5">
+          <li>Siapkan papan fisik <strong>Smart Galton</strong> dalam posisi tegak lurus di meja datar.</li>
+          <li>Jatuhkan <strong>30–50 butir kelereng/bola kecil</strong> secara bertahap dari corong puncak.</li>
+          <li>Catat tinggi tumpukan bola di setiap kolom penampung bagian bawah pada tabel LKPD.</li>
+          <li>Buka <strong>Lab Simulasi → Smart Galton Digital</strong> dengan jumlah bola yang sama, lalu bandingkan simetri kurva loncengnya.</li>
+        </ol>
+      </div>
+
+      <div class="arch-elevated p-4 space-y-2">
+        <div class="font-extrabold text-emerald-600 uppercase">2. Eksperimen Combo Box (Kelas XII)</div>
+        <ol class="list-decimal pl-4 space-y-1.5">
+          <li>Ambil <strong>4 bola warna berbeda (A, B, C, D)</strong> dari wadah <strong>Combo Box</strong>.</li>
+          <li>Susun 2 bola berurutan pada slot posisi (Kiri–Kanan) dan catat semua urutan berbeda (Permutasi).</li>
+          <li>Masukkan 2 bola sekaligus ke dalam cawan kelompok tanpa melihat posisi (Kombinasi).</li>
+          <li>Cocokkan hasil pencacahan fisik dengan <strong>Lab Simulasi Kelas XII</strong> untuk membuktikan <code>P(n,r) = r! × C(n,r)</code>.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="arch-elevated p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span class="text-xs font-bold">Siap membandingkan data eksperimen fisikmu dengan laboratorium virtual?</span>
+      <button onclick="closeLkpdModal(); navTo('simulator');" class="btn-base btn-amber text-xs shrink-0">
+        <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i> Buka Lab Simulasi
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MOBILE BOTTOM NAVIGATION BAR ==================== -->
+<nav id="mobile-bottom-nav" aria-label="Navigasi Cepat Mobile" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#D6D8DA] px-2 py-1.5 flex items-center justify-around shadow-[0_-2px_6px_rgba(0,0,0,0.05)]"></nav>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="border-t border-[#D6D8DA] py-8 px-4 sm:px-6 text-center text-xs text-[#5F6368] bg-white mt-12">
+  <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+    <div><strong style="color: var(--primary);">PROBAVERSE SMA</strong> — Platform Belajar Peluang, Statistika & Kombinatorika</div>
+    <div>Dikembangkan oleh <strong>Fadhilla Putri Amalia Rosanita Tambunan</strong> (NIM: 250504001) • Universitas Samudra</div>
+  </div>
+</footer>
+
+<script>
+/* ==================== PENGATUR 3 VARIASI TEMA TAMPILAN ==================== */
+function applyWebTheme(themeName) {
+  const valid = ['editorial', 'cyber', 'playful'];
+  const chosen = valid.includes(themeName) ? themeName : 'editorial';
+  document.documentElement.setAttribute('data-theme', chosen);
+  localStorage.setItem('probaverse_web_theme', chosen);
+
+  const sel = document.getElementById('web-theme-select');
+  if (sel && sel.value !== chosen) sel.value = chosen;
+
+  document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+    const isMatch = btn.getAttribute('data-theme-btn') === chosen;
+    btn.className = isMatch
+      ? 'btn-base btn-amber text-[11px] py-1 px-2.5'
+      : 'btn-base btn-secondary text-[11px] py-1 px-2.5';
+  });
+}
+
+applyWebTheme(localStorage.getItem('probaverse_web_theme') || 'editorial');
+
+/* ==================== DATA-DRIVEN UI ARRAYS ==================== */
+const NAV_ITEMS_SISWA = [
+  { id: 'home', label: 'Beranda Belajar', icon: 'home' },
+  { id: 'materi', label: 'Baca Materi', icon: 'book-open' },
+  { id: 'simulator', label: 'Lab Simulasi', icon: 'flask-conical' },
+  { id: 'video', label: 'Animasi & Video', icon: 'clapperboard' },
+  { id: 'game', label: 'Misi Brankas', icon: 'lock-keyhole' },
+  { id: 'kuis', label: 'Kuis & Sertifikat', icon: 'award' }
+];
+
+const NAV_ITEMS_GURU = [
+  { id: 'home', label: 'Dasbor Guru', icon: 'layout-dashboard' },
+  { id: 'materi', label: 'Tinjau Modul', icon: 'book-open-check' },
+  { id: 'simulator', label: 'Demo Simulasi', icon: 'flask-conical' },
+  { id: 'video', label: 'Atur Video', icon: 'video' },
+  { id: 'kuis', label: 'Pratinjau Kuis', icon: 'eye' },
+  { id: 'teacher-admin', label: 'Data Siswa & Nilai', icon: 'clipboard-list' }
+];
+
+function renderNavByRole(role, activeId = 'home') {
+  const navEl = document.getElementById('main-nav');
+  const mobileNavEl = document.getElementById('mobile-bottom-nav');
+  if (!navEl) return;
+  const items = role === 'guru' ? NAV_ITEMS_GURU : NAV_ITEMS_SISWA;
+  navEl.innerHTML = items.map(item => `
+    <button class="nav-link ${item.id === activeId ? 'active' : ''}" data-target="${item.id}" onclick="showSection('${item.id}', this)">
+      <i data-lucide="${item.icon}" class="w-4 h-4"></i><span>${item.label}</span>
+    </button>
+  `).join('');
+  if (mobileNavEl) {
+    mobileNavEl.innerHTML = items.map(item => `
+      <button class="flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 px-1 py-1.5 rounded-lg text-[10px] font-medium transition-colors ${item.id === activeId ? 'font-bold' : 'text-[#5F6368]'}" style="${item.id === activeId ? 'color: var(--primary); background: var(--primary-soft);' : ''}" data-target="${item.id}" onclick="navTo('${item.id}')">
+        <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0"></i>
+        <span class="truncate w-full text-center">${item.label.split(' ')[0]}</span>
+      </button>
+    `).join('');
+  }
+  lucide.createIcons();
+}
+
+const GRADE_TRACKS = [
+  {
+    grade: 'X',
+    badge: 'Kelas X • Fase E',
+    shortTitle: 'Kelas 10 SMA',
+    title: 'Peluang Kejadian Majemuk',
+    chapterTitle: '1. Peluang Kejadian Majemuk',
+    icon: 'dices',
+    summary: 'Memahami ruang sampel, membedakan kejadian saling lepas dan tidak saling lepas melalui animasi himpunan serta eksperimen roda dan dadu.',
+    shortSummary: 'Mempelajari ruang sampel, kejadian saling lepas, dan tidak saling lepas.',
+    subtopics: [
+      'Ruang Sampel & Peluang Dasar',
+      'Peluang Kejadian Saling Lepas',
+      'Peluang Tidak Saling Lepas'
+    ]
+  },
+  {
+    grade: 'XI',
+    badge: 'Kelas XI • Fase F',
+    shortTitle: 'Kelas 11 SMA',
+    title: 'Diagram Pencar & Regresi',
+    chapterTitle: '2. Diagram Pencar & Regresi',
+    icon: 'trending-up',
+    summary: 'Menganalisis pola korelasi data bivariat pada diagram pencar, menentukan persamaan garis regresi linear, dan menguji Hukum Bilangan Besar.',
+    shortSummary: 'Analisis hubungan dua variabel, persamaan garis regresi, dan distribusi data.',
+    subtopics: [
+      'Diagram Pencar & Arah Korelasi',
+      'Garis Regresi Linear (ŷ = a + bx)',
+      'Distribusi & Hukum Bilangan Besar'
+    ]
+  },
+  {
+    grade: 'XII',
+    badge: 'Kelas XII • Fase F',
+    shortTitle: 'Kelas 12 SMA',
+    title: 'Kaidah Pencacahan & Bersyarat',
+    chapterTitle: '3. Kaidah Pencacahan & Bersyarat',
+    icon: 'git-branch',
+    summary: 'Memecahkan masalah aturan pengisian tempat, membedakan permutasi dan kombinasi secara visual, serta menghitung peluang kejadian bersyarat.',
+    shortSummary: 'Aturan pengisian tempat, permutasi vs kombinasi, dan peluang bersyarat.',
+    subtopics: [
+      'Aturan Pengisian Tempat (Perkalian)',
+      'Permutasi P(n,r) vs Kombinasi C(n,r)',
+      'Peluang Kejadian Bersyarat'
+    ]
+  }
+];
+
+function renderStaticUI() {
+  renderNavByRole('siswa', 'home');
+
+  const homeGridEl = document.getElementById('home-grade-grid');
+  homeGridEl.innerHTML = GRADE_TRACKS.map(t => `
+    <article data-grade-card="${t.grade}" onclick="navTo('materi'); openMateriReader('${t.grade}', 0);" class="arch-surface ka-unit-card p-6 space-y-3.5 cursor-pointer">
+      <div class="flex items-center justify-between">
+        <span class="tag-pill font-mono" style="background: var(--primary-soft); color: var(--primary-soft-text);">${t.badge}</span>
+        <i data-lucide="${t.icon}" class="w-4 h-4" style="color: var(--primary);"></i>
+      </div>
+      <h3 class="font-bold text-lg tracking-tight">${t.title}</h3>
+      <p class="text-sm text-[#5F6368] leading-relaxed">${t.summary}</p>
+      <div class="text-xs font-bold pt-1 flex items-center gap-1.5" style="color: var(--primary);">
+        Buka Modul ${t.shortTitle} <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+      </div>
+    </article>
+  `).join('');
+
+  const materiGridEl = document.getElementById('materi-grade-grid');
+  materiGridEl.innerHTML = GRADE_TRACKS.map((t, gIdx) => `
+    <article data-grade-card="${t.grade}" class="arch-surface ka-unit-card p-6 flex flex-col justify-between space-y-5">
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="tag-pill font-mono" style="background: var(--primary-soft); color: var(--primary-soft-text);">${t.badge}</span>
+          <span class="font-mono text-xs text-[#5F6368]">3 Sub-Materi</span>
+        </div>
+        <h3 class="text-lg font-bold tracking-tight">${t.chapterTitle}</h3>
+        <p class="text-xs text-[#5F6368] leading-relaxed">${t.shortSummary}</p>
+      </div>
+      <div class="space-y-2 pt-3 border-t border-[#D6D8DA]">
+        ${t.subtopics.map((sub, sIdx) => `
+          <button onclick="openMateriReader('${t.grade}', ${sIdx})" id="mbtn-${t.grade}-${sIdx}" class="materi-topic-btn btn-base btn-secondary w-full justify-between text-xs text-left">
+            <span><strong class="font-mono">${gIdx + 1}.${sIdx + 1}</strong> ${sub}</span>
+            <i data-lucide="book-open-check" class="w-3.5 h-3.5 shrink-0" style="color: var(--primary);"></i>
+          </button>
+        `).join('')}
+      </div>
+    </article>
+  `).join('');
+
+  lucide.createIcons();
+}
+
+renderStaticUI();
+let currentActiveGrade = 'ALL';
+
+/* ==================== NAVIGATION ==================== */
+const STEP_HINTS = {
+  home: 'Langkah 1/6: Kenali tujuan belajarmu, lalu klik "Lanjut ke Langkah 2: Baca Materi".',
+  materi: 'Langkah 2/6: Baca konsep inti & contoh soal berlangkah, lalu lanjut ke Animasi & Video.',
+  video: 'Langkah 3/6: Amati animasi visual & video materi, lalu praktikkan di Lab Simulasi.',
+  simulator: 'Langkah 4/6: Uji percobaan acak & regresi secara interaktif, lalu uji di Misi Brankas.',
+  game: 'Langkah 5/6: Pecahkan kode 3 digit brankas, lalu kerjakan Kuis Akhir untuk sertifikat.',
+  kuis: 'Langkah 6/6: Selesaikan 6 soal evaluasi untuk mendapatkan pembahasan & Sertifikat PNG!'
+};
+
+function getVisitedSteps() {
+  try { return JSON.parse(sessionStorage.getItem('probaverse_visited_steps') || '["home"]'); } catch (e) { return ['home']; }
+}
+
+function updateGuidedStepper(activeSec) {
+  const stepperEl = document.getElementById('student-guided-stepper');
+  if (!stepperEl) return;
+  if (userRole === 'guru') { stepperEl.classList.add('hidden'); return; }
+  stepperEl.classList.remove('hidden');
+
+  const visited = new Set(getVisitedSteps());
+  visited.add(activeSec);
+  sessionStorage.setItem('probaverse_visited_steps', JSON.stringify(Array.from(visited)));
+
+  const order = ['home', 'materi', 'video', 'simulator', 'game', 'kuis'];
+  document.querySelectorAll('#guided-steps-list .step-pill').forEach(pill => {
+    const sec = pill.getAttribute('data-step-sec');
+    pill.classList.remove('current', 'completed');
+    const circle = pill.querySelector('.step-num-circle');
+    const stepNum = order.indexOf(sec) + 1;
+    if (sec === activeSec) {
+      pill.classList.add('current');
+      if (circle) circle.textContent = stepNum;
+    } else if (visited.has(sec)) {
+      pill.classList.add('completed');
+      if (circle) circle.textContent = '✓';
+    } else {
+      if (circle) circle.textContent = stepNum;
+    }
+  });
+
+  const hintEl = document.getElementById('guided-hint-text');
+  if (hintEl && STEP_HINTS[activeSec]) hintEl.textContent = STEP_HINTS[activeSec];
+}
+
+function markStepAndGo(fromSec, toSec) {
+  const visited = new Set(getVisitedSteps());
+  visited.add(fromSec); visited.add(toSec);
+  sessionStorage.setItem('probaverse_visited_steps', JSON.stringify(Array.from(visited)));
+  navTo(toSec);
+}
+
+function showSection(id, btn) {
+  if (id === 'teacher-admin' && userRole !== 'guru') { alert('Menu ini khusus untuk Guru!'); return; }
+  document.querySelectorAll('.section-panel').forEach(s => s.classList.remove('active'));
+  const targetSec = document.getElementById('sec-' + id);
+  if (targetSec) targetSec.classList.add('active');
+  document.querySelectorAll('#main-nav .nav-link').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('#mobile-bottom-nav button').forEach(b => {
+    const active = b.getAttribute('data-target') === id;
+    b.style.color = active ? 'var(--primary)' : '';
+    b.style.background = active ? 'var(--primary-soft)' : '';
+  });
+  if (id === 'kuis') autoPrepareFreshQuiz();
+  if (id === 'game') initGame();
+  if (id === 'teacher-admin' && userRole === 'guru') { switchGuruTab('monitoring'); renderTeacherPanel(); }
+  if (userRole === 'siswa' && loggedStudentName) {
+    const secLabels = {
+      home: 'Membuka Beranda Belajar', materi: 'Membaca Modul Materi',
+      video: 'Menonton Studio Video & Animasi', simulator: 'Praktik di Lab Simulasi',
+      game: 'Bermain Misi Brankas', kuis: 'Membuka Halaman Kuis & Sertifikat'
+    };
+    if (secLabels[id]) recordStudentActivity(secLabels[id], `Menu: ${id.toUpperCase()}`);
+  }
+  updateGuidedStepper(id);
+}
+function navTo(id) {
+  const btn = document.querySelector(`#main-nav .nav-link[data-target="${id}"]`);
+  showSection(id, btn);
+}
+function switchSim(idx) {
+  document.querySelectorAll('.sim-panel').forEach(p => { p.classList.remove('active'); p.classList.add('hidden'); });
+  const target = document.getElementById('sim-' + idx);
+  if (target) { target.classList.remove('hidden'); target.classList.add('active'); }
+  const simBadge = document.getElementById('sim-active-badge');
+  const simNames = [
+    'Simulasi Aktif: Kelas X (Sub-Materi 1.1, 1.2 & 1.3)',
+    'Simulasi Aktif: Kelas XI (Sub-Materi 2.1, 2.2 & 2.3)',
+    'Simulasi Aktif: Kelas XII (Sub-Materi 3.1, 3.2 & 3.3)'
+  ];
+  if (simBadge && simNames[idx]) {
+    simBadge.innerHTML = `<i data-lucide="flask-conical" class="w-3.5 h-3.5"></i> ${simNames[idx]}`;
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  }
+  if (idx === 1) { drawGalton(); drawRegression(); }
+  if (idx === 2) { renderCombinatorics(); animateFillingSlots(); }
+}
+
+/* ==================== SIMULATOR TAMBAHAN ==================== */
+let vennPulse = 0, cardDrawsTotal = 0, cardUnionHits = 0, cardOverlapHits = 0, lastDrawnCard = null;
+const cardSuits = [
+  { name: 'Hati', sym: '♥', isRed: true }, { name: 'Wajik', sym: '♦', isRed: true },
+  { name: 'Sekop', sym: '♠', isRed: false }, { name: 'Keriting', sym: '♣', isRed: false }
+];
+const cardRanks = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+
+function drawNonMutuallyCard(times) {
+  for (let i = 0; i < times; i++) {
+    const suit = cardSuits[Math.floor(Math.random() * 4)];
+    const rank = cardRanks[Math.floor(Math.random() * 13)];
+    const isAce = rank === 'A', isRed = suit.isRed;
+    cardDrawsTotal++;
+    if (isRed || isAce) cardUnionHits++;
+    if (isRed && isAce) cardOverlapHits++;
+    lastDrawnCard = { rank, sym: suit.sym, name: suit.name, isRed, isAce };
+  }
+  vennPulse = 1.0;
+  const pct = cardDrawsTotal ? ((cardUnionHits / cardDrawsTotal) * 100).toFixed(1) : '0.0';
+  const cardLabel = lastDrawnCard ? `${lastDrawnCard.rank}${lastDrawnCard.sym} (${lastDrawnCard.name})` : '-';
+  const el = document.getElementById('card-overlap-stats');
+  if (el) {
+    el.innerHTML = `Total Tarikan: <strong>${cardDrawsTotal}</strong> | Kartu Terakhir: <strong>${cardLabel}</strong><br>` +
+      `Merah atau As: <strong>${cardUnionHits}</strong> (Empiris: <strong>${pct}%</strong> vs Teoretis: <strong>53.8%</strong>) | Irisan As Merah: <strong>${cardOverlapHits}</strong>`;
+  }
+}
+function resetNonMutuallyCard() {
+  cardDrawsTotal = 0; cardUnionHits = 0; cardOverlapHits = 0; lastDrawnCard = null;
+  const el = document.getElementById('card-overlap-stats');
+  if (el) el.innerHTML = `Total Tarikan: 0 | Kartu Terakhir: -<br>Merah atau As: 0 (Empiris: 0.0% vs Teoretis: 53.8%) | Irisan As Merah: 0`;
+}
+function animateVennSim() {
+  const vc = document.getElementById('vennSimCanvas');
+  if (vc) {
+    const ctx = vc.getContext('2d');
+    ctx.clearRect(0, 0, 420, 210);
+    const t = Date.now() * 0.003, pulse = vennPulse * 6;
+    if (vennPulse > 0.01) vennPulse *= 0.92;
+    const activeA = lastDrawnCard && lastDrawnCard.isRed;
+    ctx.fillStyle = activeA ? 'rgba(239,68,68,0.45)' : 'rgba(239,68,68,0.24)';
+    ctx.beginPath(); ctx.arc(145 + Math.sin(t) * 3, 105, 58 + (activeA ? pulse : 0), 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2; ctx.stroke();
+    const activeB = lastDrawnCard && lastDrawnCard.isAce;
+    ctx.fillStyle = activeB ? 'rgba(56,189,248,0.45)' : 'rgba(56,189,248,0.24)';
+    ctx.beginPath(); ctx.arc(215 - Math.sin(t) * 3, 105, 52 + (activeB ? pulse : 0), 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#38bdf8'; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = '700 11px "Inter", sans-serif';
+    ctx.fillText('A: Merah (24)', 88, 102); ctx.fillText('B: As (2)', 225, 102);
+    ctx.fillStyle = '#fbbf24'; ctx.font = '700 11px "JetBrains Mono", monospace';
+    ctx.fillText('A∩B (2)', 162, 108);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath(); ctx.roundRect(312, 46 - pulse * 0.5, 78, 112, 8); ctx.fill();
+    ctx.strokeStyle = lastDrawnCard && lastDrawnCard.isRed ? '#ef4444' : '#1e293b';
+    ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.fillStyle = lastDrawnCard && lastDrawnCard.isRed ? '#dc2626' : '#0f172a';
+    ctx.font = '800 22px "JetBrains Mono", monospace';
+    ctx.fillText(lastDrawnCard ? `${lastDrawnCard.rank}${lastDrawnCard.sym}` : 'A♥', 328, 108 - pulse * 0.5);
+  }
+  requestAnimationFrame(animateVennSim);
+}
+animateVennSim();
+
+let regStreamTimer = null;
+function animateRegressionStream() {
+  clearInterval(regStreamTimer); regPoints = []; let step = 0;
+  regStreamTimer = setInterval(() => {
+    step++;
+    regPoints.push({ x: 35 + step * 34, y: 245 - step * 22 + (Math.random() * 24 - 12) });
+    drawRegression();
+    if (step >= 9) clearInterval(regStreamTimer);
+  }, 180);
+}
+
+let slotAnimProgress = 0, slotNumbers = [5, 4, 3], slotSampleCode = [1, 2, 3];
+function animateFillingSlots() {
+  const n = parseInt(document.getElementById('slot-digits')?.value || '5', 10);
+  const rep = document.getElementById('slot-repeat')?.value || 'no';
+  slotNumbers = rep === 'yes' ? [n, n, n] : [n, n - 1, n - 2];
+  const pool = Array.from({ length: n }, (_, i) => i + 1);
+  if (rep === 'yes') slotSampleCode = [pool[randInt(0, n - 1)], pool[randInt(0, n - 1)], pool[randInt(0, n - 1)]];
+  else { const sh = fisherYatesShuffle(pool); slotSampleCode = [sh[0], sh[1], sh[2]]; }
+  slotAnimProgress = 0;
+  const total = slotNumbers[0] * slotNumbers[1] * slotNumbers[2];
+  const info = document.getElementById('slot-sim-info');
+  if (info) {
+    info.innerHTML = `
+      <div>• Mode: <strong>${rep === 'yes' ? 'Boleh Berulang' : 'Tanpa Pengulangan'}</strong></div>
+      <div>• Pilihan Tiap Slot: <strong>${slotNumbers[0]} × ${slotNumbers[1]} × ${slotNumbers[2]}</strong></div>
+      <div class="font-bold" style="color: var(--primary);">• Total Susunan PIN: ${total} cara</div>
+      <div class="text-emerald-600">• Contoh PIN Terbentuk: [${slotSampleCode.join(' - ')}]</div>
+    `;
+  }
+}
+
+function renderSlotSimCanvas() {
+  const sc = document.getElementById('slotSimCanvas');
+  if (sc) {
+    const ctx = sc.getContext('2d');
+    ctx.clearRect(0, 0, 440, 175);
+    if (slotAnimProgress < 1) slotAnimProgress = Math.min(1, slotAnimProgress + 0.04);
+    const t = Date.now() * 0.004, labels = ['Ratusan', 'Puluhan', 'Satuan'];
+    slotNumbers.forEach((val, idx) => {
+      const x = 36 + idx * 136, bounce = Math.sin(t + idx) * 3;
+      ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.roundRect(x, 34 + bounce, 92, 86, 10); ctx.fill();
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = '#94a3b8'; ctx.font = '700 10px "Inter", sans-serif'; ctx.fillText(labels[idx], x + 22, 52 + bounce);
+      ctx.fillStyle = '#fbbf24'; ctx.font = '800 28px "JetBrains Mono", monospace'; ctx.fillText(val, x + 36, 88 + bounce);
+      ctx.fillStyle = '#34d399'; ctx.font = '700 11px "JetBrains Mono", monospace'; ctx.fillText(`Contoh: ${slotSampleCode[idx]}`, x + 15, 110 + bounce);
+      if (idx < 2) { ctx.fillStyle = '#f59e0b'; ctx.font = '800 22px sans-serif'; ctx.fillText('×', x + 106, 84); }
+    });
+    const total = slotNumbers[0] * slotNumbers[1] * slotNumbers[2];
+    ctx.fillStyle = '#e2e8f0'; ctx.font = '700 12px "JetBrains Mono", monospace';
+    ctx.fillText(`Total Kemungkinan = ${slotNumbers.join(' × ')} = ${total} Susunan`, 72, 155);
+  }
+  requestAnimationFrame(renderSlotSimCanvas);
+}
+animateFillingSlots();
+renderSlotSimCanvas();
+
+let condTrials = 0, condHits = 0, condBall1 = null, condBall2 = null, condAnimT = 1;
+function runConditionalDraw(times) {
+  for (let i = 0; i < times; i++) {
+    const bag = ['M','M','M','M','M','P','P','P'];
+    const b1 = bag.splice(Math.floor(Math.random() * bag.length), 1)[0];
+    const b2 = bag[Math.floor(Math.random() * bag.length)];
+    condTrials++; if (b1 === 'M' && b2 === 'P') condHits++;
+    condBall1 = b1; condBall2 = b2;
+  }
+  condAnimT = 0;
+  const pct = condTrials ? ((condHits / condTrials) * 100).toFixed(1) : '0.0';
+  const lbl1 = condBall1 === 'M' ? 'Merah' : 'Putih', lbl2 = condBall2 === 'M' ? 'Merah' : 'Putih';
+  const el = document.getElementById('cond-sim-stats');
+  if (el) el.innerHTML = `Percobaan: <strong>${condTrials}</strong> | Hasil Terakhir: <strong>${lbl1} → ${lbl2}</strong><br>Merah lalu Putih: <strong>${condHits}</strong> (Empiris: <strong>${pct}%</strong> vs Teoretis: <strong>26.8%</strong>)`;
+}
+function resetConditionalDraw() {
+  condTrials = 0; condHits = 0; condBall1 = null; condBall2 = null;
+  const el = document.getElementById('cond-sim-stats');
+  if (el) el.innerHTML = `Percobaan: 0 | Hasil Terakhir: -<br>Merah lalu Putih: 0 (Empiris: 0.0% vs Teoretis: 26.8%)`;
+}
+function renderCondSimCanvas() {
+  const cc = document.getElementById('condSimCanvas');
+  if (cc) {
+    const ctx = cc.getContext('2d');
+    ctx.clearRect(0, 0, 420, 195);
+    if (condAnimT < 1) condAnimT = Math.min(1, condAnimT + 0.05);
+    const t = Date.now() * 0.003;
+    ctx.strokeStyle = '#475569'; ctx.lineWidth = 2; ctx.strokeRect(22, 34, 150, 126);
+    ctx.fillStyle = '#94a3b8'; ctx.font = '700 10px "Inter", sans-serif'; ctx.fillText('Kotak Sampel (Sisa 7 Bola)', 30, 24);
+    const sampleColors = ['#ef4444','#ef4444','#ef4444','#ef4444','#ffffff','#ffffff','#ffffff'];
+    sampleColors.forEach((col, i) => {
+      const bx = 46 + (i % 4) * 32, by = 72 + Math.floor(i / 4) * 44 + Math.sin(t + i) * 3;
+      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(bx, by, 11, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.fillStyle = '#fbbf24'; ctx.font = '700 12px "JetBrains Mono", monospace';
+    ctx.fillText('Ambil 1 →', 184, 82); ctx.fillText('Ambil 2 →', 184, 132);
+    const drawSlot = (x, y, label, ballCode, probText) => {
+      ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.roundRect(x, y, 138, 52, 8); ctx.fill();
+      ctx.strokeStyle = '#38bdf8'; ctx.stroke();
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '700 10px "Inter", sans-serif'; ctx.fillText(label, x + 10, y + 18);
+      ctx.fillStyle = '#34d399'; ctx.font = '700 11px "JetBrains Mono", monospace'; ctx.fillText(probText, x + 10, y + 38);
+      const radius = 13 * condAnimT;
+      ctx.fillStyle = ballCode === 'P' ? '#ffffff' : '#ef4444';
+      ctx.beginPath(); ctx.arc(x + 114, y + 26, Math.max(4, radius), 0, Math.PI * 2); ctx.fill();
+    };
+    drawSlot(262, 36, '1. Bola Pertama', condBall1 || 'M', 'P(M₁) = 5/8');
+    drawSlot(262, 108, '2. Syarat Tanpa Kembali', condBall2 || 'P', 'P(P₂|M₁) = 3/7');
+  }
+  requestAnimationFrame(renderCondSimCanvas);
+}
+renderCondSimCanvas();
+
+/* ==================== 9 MODUL MATERI LENGKAP ==================== */
+const videoModules = {
+  X: [
+    {
+      code: 'KELAS X • SUB-MATERI 1.1', simTab: 0, title: 'Konsep Ruang Sampel & Peluang Dasar',
+      desc: 'Memvisualisasikan seluruh titik sampel n(S) pada pelemparan dadu serta rasio kejadian n(A)/n(S) yang membentuk nilai peluang antara 0 hingga 1.',
+      formula: '<strong>Rumus Inti:</strong> P(A) = n(A) / n(S), dengan 0 ≤ P(A) ≤ 1. Contoh: Muncul mata dadu prima {2, 3, 5} → P(A) = 3/6 = 0,5.',
+      conceptHTML: `<p><strong>1. Percobaan Acak (Random Experiment):</strong> Suatu kegiatan yang dapat diulang dalam kondisi yang sama, namun hasil pastinya tidak dapat diprediksi sebelum percobaan dilakukan.</p><p><strong>2. Ruang Sampel (S) & Titik Sampel:</strong> Himpunan dari semua hasil yang mungkin terjadi pada suatu percobaan disebut <em>Ruang Sampel (S)</em>, sedangkan setiap anggotanya disebut <em>Titik Sampel</em>.</p><p><strong>3. Kejadian (A) & Nilai Peluang:</strong> Nilai peluang selalu berada pada rentang <strong>0 ≤ P(A) ≤ 1</strong>.</p>`,
+      formulaDetailHTML: `<div>• Peluang Teoretis: <strong>P(A) = n(A) / n(S)</strong></div><div>• Frekuensi Harapan (Fh): <strong>Fh(A) = P(A) × N</strong></div><div>• Peluang Komplemen: <strong>P(Aᶜ) = 1 − P(A)</strong></div>`,
+      contextText: 'Pada alat peraga Roda Putar Peluang di Lab Simulasi, terdapat 6 juring sama besar dengan 2 juring berwarna Merah. Secara teoretis peluang berhenti di Merah adalah 2/6 = 33,3%.',
+      exampleQ: 'Sebuah kantong berisi 4 kelereng merah, 3 kelereng biru, dan 5 kelereng hijau. Jika diambil satu kelereng secara acak, tentukan peluang terambilnya kelereng bukan berwarna biru!',
+      exampleSol: `<p><strong>Langkah 1:</strong> Total titik sampel n(S) = 4 + 3 + 5 = <strong>12 kelereng</strong>.</p><p><strong>Langkah 2:</strong> P(Biru) = 3/12 = 1/4.</p><p><strong>Langkah 3:</strong> P(Bukan Biru) = 1 − 3/12 = <strong>9/12 = 3/4</strong>.</p>`,
+      ytUrl: ''
+    },
+    {
+      code: 'KELAS X • SUB-MATERI 1.2', simTab: 0, title: 'Peluang Kejadian Saling Lepas',
+      desc: 'Dua kejadian A dan B disebut saling lepas apabila tidak memiliki irisan (A ∩ B = ∅), sehingga tidak mungkin terjadi bersamaan dalam satu percobaan.',
+      formula: '<strong>Rumus Saling Lepas:</strong> P(A ∪ B) = P(A) + P(B).',
+      conceptHTML: `<p><strong>1. Pengertian Kejadian Saling Lepas:</strong> Dua kejadian A dan B dikatakan <em>saling lepas</em> apabila keduanya tidak dapat terjadi secara bersamaan (<strong>A ∩ B = ∅</strong>).</p>`,
+      formulaDetailHTML: `<div>• Syarat Saling Lepas: <strong>P(A ∩ B) = 0</strong></div><div>• Peluang Gabungan: <strong>P(A ∪ B) = P(A) + P(B)</strong></div>`,
+      contextText: 'Pada simulasi 2 dadu, kejadian jumlah 7 dan kejadian dadu kembar tidak memiliki irisan sama sekali.',
+      exampleQ: 'Pada pelemparan dua buah dadu secara bersamaan, tentukan peluang munculnya jumlah mata dadu sama dengan 7 ATAU mata dadu kembar!',
+      exampleSol: `<p><strong>Langkah 1:</strong> n(S) = <strong>36</strong>.</p><p><strong>Langkah 2:</strong> P(A) = 6/36, P(B) = 6/36 → P(A ∪ B) = <strong>12/36 = 1/3</strong>.</p>`,
+      ytUrl: ''
+    },
+    {
+      code: 'KELAS X • SUB-MATERI 1.3', simTab: 0, title: 'Peluang Kejadian Tidak Saling Lepas',
+      desc: 'Apabila dua kejadian A dan B memiliki anggota persekutuan (A ∩ B ≠ ∅), maka irisan tersebut harus dikurangkan agar tidak terhitung dua kali.',
+      formula: '<strong>Rumus Tidak Saling Lepas:</strong> P(A ∪ B) = P(A) + P(B) − P(A ∩ B).',
+      conceptHTML: `<p><strong>1. Pengertian Kejadian Tidak Saling Lepas:</strong> Terdapat minimal satu elemen persekutuan (<strong>A ∩ B ≠ ∅</strong>) yang harus dikurangkan satu kali agar tidak dihitung ganda.</p>`,
+      formulaDetailHTML: `<div>• Syarat: <strong>A ∩ B ≠ ∅</strong></div><div>• Peluang Gabungan: <strong>P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</strong></div>`,
+      contextText: 'Contoh pada pengundian kartu bridge: kartu berwarna Merah sekaligus kartu As (As Hati & As Wajik).',
+      exampleQ: 'Dari satu set kartu bridge (52 kartu), diambil satu kartu acak. Tentukan peluang terambilnya kartu Merah ATAU kartu As!',
+      exampleSol: `<p><strong>Langkah 1:</strong> P(Merah) = 26/52, P(As) = 4/52, P(Merah ∩ As) = 2/52.</p><p><strong>Langkah 2:</strong> P(Merah ∪ As) = 26/52 + 4/52 − 2/52 = <strong>28/52 = 7/13</strong>.</p>`,
+      ytUrl: ''
+    }
+  ],
+  XI: [
+    {
+      code: 'KELAS XI • SUB-MATERI 2.1', simTab: 1, title: 'Diagram Pencar (Scatter Plot) & Korelasi Data',
+      desc: 'Menyajikan pasangan data bivariat (x, y) ke dalam koordinat Kartesius untuk mengamati tren hubungan positif, negatif, atau tidak berkorelasi.',
+      formula: '<strong>Interpretasi Korelasi:</strong> Korelasi Positif (r > 0) vs Korelasi Negatif (r < 0).',
+      conceptHTML: `<p><strong>Data Bivariat:</strong> Terdiri dari variabel bebas (x) dan variabel terikat (y) yang diplotkan pada diagram pencar untuk melihat arah korelasi.</p>`,
+      formulaDetailHTML: `<div>• Koordinat Titik: <strong>(xᵢ, yᵢ)</strong></div><div>• Rentang Korelasi Pearson: <strong>−1 ≤ r ≤ +1</strong></div>`,
+      contextText: 'Hubungan lama belajar (x) dengan nilai ujian (y) merupakan contoh korelasi positif.',
+      exampleQ: 'Data jam belajar (x) dan nilai (y): (2, 60), (4, 70), (6, 78), (8, 88), (10, 95). Tentukan arah korelasinya!',
+      exampleSol: `<p>Saat x naik, y terus meningkat → <strong>Korelasi Positif Kuat</strong>.</p>`,
+      ytUrl: ''
+    },
+    {
+      code: 'KELAS XI • SUB-MATERI 2.2', simTab: 1, title: 'Persamaan Garis Regresi Linear (Best Fit Line)',
+      desc: 'Menentukan garis lurus terbaik yang meminimalkan jarak kuadrat (residu) seluruh titik data untuk memprediksi nilai variabel terikat.',
+      formula: '<strong>Persamaan Regresi:</strong> ŷ = a + bx.',
+      conceptHTML: `<p><strong>Metode Kuadrat Terkecil:</strong> Mencari garis lurus ŷ = a + bx dengan gradien b dan intersep a yang meminimalkan jumlah kuadrat residu.</p>`,
+      formulaDetailHTML: `<div>• Persamaan: <strong>ŷ = a + bx</strong></div><div>• Intersep: <strong>a = ȳ − b·x̄</strong></div>`,
+      contextText: 'Uji langsung di Lab Simulasi Kelas XI dengan mengeklik titik pada kanvas grafik.',
+      exampleQ: 'Diketahui persamaan regresi ŷ = 15 + 4,5x. Prediksi nilai ŷ jika x = 6!',
+      exampleSol: `<p>ŷ = 15 + 4,5(6) = 15 + 27 = <strong>42</strong>.</p>`,
+      ytUrl: ''
+    },
+    {
+      code: 'KELAS XI • SUB-MATERI 2.3', simTab: 1, title: 'Distribusi Data & Hukum Bilangan Besar',
+      desc: 'Menjelaskan mengapa percobaan acak berulang dalam jumlah besar (seperti Smart Galton) akan memusat membentuk kurva distribusi normal.',
+      formula: '<strong>Hukum Bilangan Besar:</strong> Semakin banyak percobaan (n → ∞), frekuensi relatif mendekati peluang teoretis.',
+      conceptHTML: `<p><strong>Hukum Bilangan Besar:</strong> Tumpukan bola pada papan Smart Galton memusat di nilai harapan μ = n·p membentuk kurva lonceng simetris.</p>`,
+      formulaDetailHTML: `<div>• Distribusi Binomial: <strong>P(X = k) = C(n, k) · pᵏ · (1 − p)ⁿ⁻ᵏ</strong></div><div>• Mean: <strong>μ = n · p</strong></div>`,
+      contextText: 'Menghubungkan alat peraga fisik Smart Galton dengan simulator digital.',
+      exampleQ: 'Pada papan Galton 4 baris paku (n = 4, p = 0,5), berapakah peluang bola jatuh di kolom tengah (k = 2)?',
+      exampleSol: `<p>P(X = 2) = C(4, 2) × (0,5)⁴ = 6/16 = <strong>37,5%</strong>.</p>`,
+      ytUrl: 'https://www.youtube.com/watch?v=zeJD6dqJ5lo'
+    }
+  ],
+  XII: [
+    {
+      code: 'KELAS XII • SUB-MATERI 3.1', simTab: 2, title: 'Aturan Pengisian Tempat (Aturan Perkalian)',
+      desc: 'Menghitung total kemungkinan susunan dari beberapa tahap kejadian berurutan dengan mengalikan banyaknya pilihan pada masing-masing slot.',
+      formula: '<strong>Aturan Perkalian:</strong> Total Cara = n₁ × n₂ × ... × nₖ.',
+      conceptHTML: `<p><strong>Kaidah Perkalian (Filling Slots):</strong> Mengalikan banyaknya pilihan pada setiap posisi yang harus diisi secara berurutan.</p>`,
+      formulaDetailHTML: `<div>• Kaidah Perkalian: <strong>N = n₁ × n₂ × ... × nₖ</strong></div><div>• Faktorial: <strong>n! = n × (n − 1) × ... × 1</strong></div>`,
+      contextText: 'Digunakan dalam penyusunan kode PIN, pelat nomor, dan kombinasi brankas.',
+      exampleQ: 'Dari angka 1–6 disusun bilangan 3 digit genap tanpa pengulangan. Banyak bilangan yang terbentuk adalah...',
+      exampleSol: `<p>Satuan genap = 3 pilihan, Ratusan = 5 pilihan, Puluhan = 4 pilihan → 5 × 4 × 3 = <strong>60 bilangan</strong>.</p>`,
+      ytUrl: ''
+    },
+    {
+      code: 'KELAS XII • SUB-MATERI 3.2', simTab: 2, title: 'Perbedaan Permutasi & Kombinasi',
+      desc: 'Permutasi memperhatikan urutan posisi (AB ≠ BA), sedangkan Kombinasi mengabaikan urutan (AB = BA).',
+      formula: '<strong>Permutasi:</strong> P(n,r) = n! / (n − r)!  |  <strong>Kombinasi:</strong> C(n,r) = n! / [r!(n − r)!]',
+      conceptHTML: `<p><strong>Permutasi vs Kombinasi:</strong> Permutasi memperhatikan urutan jabatan/posisi, sedangkan Kombinasi memilih kelompok tanpa memperhatikan urutan.</p>`,
+      formulaDetailHTML: `<div>• Permutasi: <strong>P(n, r) = n! / (n − r)!</strong></div><div>• Kombinasi: <strong>C(n, r) = n! / [r!(n − r)!]</strong></div>`,
+      contextText: 'Alat peraga Combo Box memperlihatkan hubungan P(n,r) = r! × C(n,r).',
+      exampleQ: 'Dari 8 siswa dipilih 2 perwakilan lomba tanpa jabatan. Banyak cara pemilihan adalah...',
+      exampleSol: `<p>C(8, 2) = (8 × 7) / 2 = <strong>28 cara</strong>.</p>`,
+      ytUrl: ''
+    },
+    {
+      code: 'KELAS XII • SUB-MATERI 3.3', simTab: 2, title: 'Peluang Kejadian Bersyarat',
+      desc: 'Menghitung peluang terjadinya kejadian A dengan syarat kejadian B telah terjadi lebih dahulu.',
+      formula: '<strong>Peluang Bersyarat:</strong> P(A | B) = P(A ∩ B) / P(B).',
+      conceptHTML: `<p><strong>Kejadian Bersyarat:</strong> Ruang sampel menyempit ke kejadian B yang telah terjadi lebih dahulu (pengambilan tanpa pengembalian).</p>`,
+      formulaDetailHTML: `<div>• Peluang Bersyarat: <strong>P(A | B) = P(A ∩ B) / P(B)</strong></div><div>• Perkalian: <strong>P(A ∩ B) = P(B) × P(A | B)</strong></div>`,
+      contextText: 'Diterapkan dalam pengambilan sampel tanpa pengembalian.',
+      exampleQ: 'Kotak berisi 5 merah dan 3 putih. Diambil 2 bola tanpa pengembalian. Peluang pertama merah dan kedua putih adalah...',
+      exampleSol: `<p>P = (5/8) × (3/7) = <strong>15/56</strong>.</p>`,
+      ytUrl: ''
+    }
+  ]
+};
+
+const orderedTopics = [
+  { grade: 'X', idx: 0 }, { grade: 'X', idx: 1 }, { grade: 'X', idx: 2 },
+  { grade: 'XI', idx: 0 }, { grade: 'XI', idx: 1 }, { grade: 'XI', idx: 2 },
+  { grade: 'XII', idx: 0 }, { grade: 'XII', idx: 1 }, { grade: 'XII', idx: 2 }
+];
+let activeReaderPos = 0;
+
+function getStudentAccessLogs() {
+  try { return JSON.parse(localStorage.getItem('probaverse_access_logs') || '[]'); } catch (e) { return []; }
+}
+
+async function recordStudentActivity(actionTitle, detailText = '') {
+  if (userRole !== 'siswa' || !loggedStudentName) return;
+  const nowStr = new Date().toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'medium' });
+  const gradeCode = (loggedStudentClass && loggedStudentClass.includes('-')) ? loggedStudentClass.split('-')[0] : currentActiveGrade;
+  const completedMap = getCompletedTopicsMap();
+  let doneCount = 0;
+  for (let i = 0; i < 3; i++) { if (completedMap[`${gradeCode}-${i}`]) doneCount++; }
+  const pct = Math.round((doneCount / 3) * 100);
+  const cleanLogRombel = (loggedStudentClass || '-').split('|')[0].trim();
+  const logItem = {
+    name: loggedStudentName.trim(), rombel: cleanLogRombel, grade: gradeCode || 'X',
+    action: actionTitle, detail: detailText, progressPct: pct, doneTopics: `${doneCount}/3`,
+    time: nowStr, ts: Date.now()
+  };
+  const logs = getStudentAccessLogs();
+  logs.unshift(logItem);
+  localStorage.setItem('probaverse_access_logs', JSON.stringify(logs.slice(0, 100)));
+
+  const safeKey = `${loggedStudentName.trim().toLowerCase()}_${cleanLogRombel || 'UMUM'}`.replace(/[^a-zA-Z0-9_-]/g, '_');
+  const studentProfiles = JSON.parse(localStorage.getItem('probaverse_student_profiles') || '{}');
+  studentProfiles[safeKey] = {
+    name: loggedStudentName.trim(), rombel: cleanLogRombel, grade: gradeCode || 'X',
+    lastAccess: nowStr, lastActivity: actionTitle, progressPct: pct, doneTopics: `${doneCount}/3`,
+    completedTopics: completedMap, ts: Date.now()
+  };
+  localStorage.setItem('probaverse_student_profiles', JSON.stringify(studentProfiles));
+
+  const baseUrl = getFirebaseUrl();
+  if (baseUrl) {
+    try {
+      await fetch(`${baseUrl}/probaverse/accessLogs.json`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(logItem) });
+      await fetch(`${baseUrl}/probaverse/studentProgress/${safeKey}.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(studentProfiles[safeKey]) });
+    } catch (e) {}
+  }
+}
+
+function getCompletedTopicsMap() {
+  try { return JSON.parse(localStorage.getItem('probaverse_completed_topics') || '{}'); } catch (e) { return {}; }
+}
+
+function updateStudentProgressUI() {
+  const completedMap = getCompletedTopicsMap();
+  const gradesToCount = currentActiveGrade === 'ALL' ? ['X', 'XI', 'XII'] : [currentActiveGrade];
+  let total = 0, done = 0;
+  gradesToCount.forEach(g => {
+    for (let i = 0; i < 3; i++) {
+      total++;
+      const isDone = Boolean(completedMap[`${g}-${i}`]);
+      if (isDone) done++;
+      const btn = document.getElementById(`mbtn-${g}-${i}`);
+      if (btn) {
+        let badge = btn.querySelector('.done-badge');
+        if (isDone && !badge) {
+          const span = document.createElement('span');
+          span.className = 'done-badge ml-1.5 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-mono text-[10px]';
+          span.textContent = '✓ Selesai';
+          btn.querySelector('span')?.appendChild(span);
+        } else if (!isDone && badge) badge.remove();
+      }
+    }
+  });
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  const pText = document.getElementById('student-progress-text');
+  const pBar = document.getElementById('student-progress-bar');
+  if (pText) pText.textContent = `${done} / ${total} Sub-Materi Selesai (${pct}%)`;
+  if (pBar) pBar.style.width = `${pct}%`;
+
+  const currentTopic = orderedTopics[activeReaderPos];
+  const completeBtn = document.getElementById('mr-btn-complete');
+  if (completeBtn && currentTopic) {
+    const isCurrDone = Boolean(completedMap[`${currentTopic.grade}-${currentTopic.idx}`]);
+    completeBtn.innerHTML = isCurrDone
+      ? `<i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i> <span>Sudah Selesai ✓</span>`
+      : `<i data-lucide="circle" class="w-3.5 h-3.5"></i> <span>Tandai Selesai</span>`;
+    lucide.createIcons();
+  }
+}
+
+async function syncStudentProgressToCloud(completedMap) {
+  const baseUrl = getFirebaseUrl();
+  if (!baseUrl || userRole !== 'siswa' || !loggedStudentName) return;
+  const cleanSyncRombel = (loggedStudentClass || 'UMUM').split('|')[0].trim();
+  const safeKey = `${loggedStudentName.trim().toLowerCase()}_${cleanSyncRombel}`.replace(/[^a-zA-Z0-9_-]/g, '_');
+  try {
+    await fetch(`${baseUrl}/probaverse/studentProgress/${safeKey}.json`, {
+      method: 'PUT', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: loggedStudentName, rombel: cleanSyncRombel, grade: currentActiveGrade,
+        completedCount: Object.keys(completedMap).length, completedTopics: completedMap,
+        updatedAt: new Date().toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' })
+      })
+    });
+  } catch (e) {}
+}
+
+function toggleCurrentTopicCompleted() {
+  const t = orderedTopics[activeReaderPos];
+  if (!t) return;
+  const map = getCompletedTopicsMap();
+  const key = `${t.grade}-${t.idx}`;
+  if (map[key]) delete map[key]; else map[key] = true;
+  localStorage.setItem('probaverse_completed_topics', JSON.stringify(map));
+  updateStudentProgressUI();
+  syncStudentProgressToCloud(map);
+  const modTitle = videoModules[t.grade]?.[t.idx]?.title || `${t.grade}-${t.idx + 1}`;
+  recordStudentActivity(map[key] ? 'Menyelesaikan Sub-Materi' : 'Membatalkan Tanda Selesai', modTitle);
+}
+
+function openMateriReader(grade, idx) {
+  const pos = orderedTopics.findIndex(t => t.grade === grade && t.idx === idx);
+  if (pos !== -1) activeReaderPos = pos;
+  document.querySelectorAll('.materi-topic-btn').forEach(b => { b.style.borderColor = ''; b.style.background = ''; });
+  const activeBtn = document.getElementById(`mbtn-${grade}-${idx}`);
+  if (activeBtn) { activeBtn.style.borderColor = 'var(--primary)'; activeBtn.style.background = 'var(--primary-soft)'; }
+  updateStudentProgressUI();
+
+  const mod = videoModules[grade][idx];
+  const appliedFormulas = {
+    'X-0': 'P(A) = n(A) / n(S)  &  P(Aᶜ) = 1 − P(A)',
+    'X-1': 'P(A ∪ B) = P(A) + P(B)  (karena A ∩ B = ∅)',
+    'X-2': 'P(A ∪ B) = P(A) + P(B) − P(A ∩ B)',
+    'XI-0': 'Koordinat (xᵢ, yᵢ) & Arah Korelasi Pearson (−1 ≤ r ≤ +1)',
+    'XI-1': 'ŷ = a + bx  (substitusi x ke persamaan garis regresi)',
+    'XI-2': 'P(X = k) = C(n, k) · pᵏ · (1 − p)ⁿ⁻ᵏ  &  μ = n · p',
+    'XII-0': 'Aturan Perkalian: N = n₁ × n₂ × n₃',
+    'XII-1': 'P(n,r) = n!/(n−r)!  vs  C(n,r) = n!/[r!(n−r)!]',
+    'XII-2': 'P(A ∩ B) = P(A) × P(B | A)'
+  };
+  document.getElementById('mr-badge').textContent = mod.code;
+  document.getElementById('mr-example-tag').textContent = mod.code.split('•')[1].trim();
+  document.getElementById('mr-applied-formula').textContent = appliedFormulas[`${grade}-${idx}`] || '';
+  document.getElementById('mr-title').textContent = mod.title;
+  document.getElementById('mr-concept').innerHTML = mod.conceptHTML;
+  document.getElementById('mr-formula').innerHTML = mod.formulaDetailHTML;
+  document.getElementById('mr-context').textContent = mod.contextText;
+  document.getElementById('mr-example-q').textContent = mod.exampleQ;
+  document.getElementById('mr-example-sol').innerHTML = mod.exampleSol;
+
+  if (typeof currentActiveGrade !== 'undefined' && currentActiveGrade !== 'ALL') {
+    document.getElementById('mr-counter').textContent = `Sub-Materi ${idx + 1} dari 3 (Kelas ${grade})`;
+  } else {
+    document.getElementById('mr-counter').textContent = `Modul ${activeReaderPos + 1} dari ${orderedTopics.length}`;
+  }
+  document.getElementById('mr-btn-video').onclick = () => openVideoTopic(grade, idx);
+  document.getElementById('mr-btn-sim').onclick = () => { navTo('simulator'); switchSim(mod.simTab); };
+}
+
+function stepMateri(delta) {
+  const pool = currentActiveGrade === 'ALL' ? orderedTopics : orderedTopics.filter(t => t.grade === currentActiveGrade);
+  const currInPool = pool.findIndex(t => t.grade === orderedTopics[activeReaderPos].grade && t.idx === orderedTopics[activeReaderPos].idx);
+  const target = pool[(currInPool + delta + pool.length) % pool.length];
+  openMateriReader(target.grade, target.idx);
+  document.getElementById('materi-reader-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function generateDynamicSubExample() {
+  const { grade, idx } = orderedTopics[activeReaderPos];
+  const key = `${grade}-${idx}`;
+  let q = '', sol = '';
+  if (key === 'X-0') {
+    const m = randInt(3, 6), b = randInt(2, 5), h = randInt(3, 6), tot = m + b + h;
+    q = `Sebuah kantong berisi ${m} kelereng merah, ${b} kelereng biru, dan ${h} kelereng hijau. Tentukan peluang terambilnya kelereng BUKAN berwarna biru!`;
+    sol = `<p><strong>Langkah 1:</strong> n(S) = ${tot}. P(Biru) = ${b}/${tot}.</p><p><strong>Langkah 2:</strong> P(Bukan Biru) = 1 − ${b}/${tot} = <strong>${tot - b}/${tot}</strong>.</p>`;
+  } else if (key === 'XI-1') {
+    const a = randInt(10, 25), b = randInt(2, 6), x = randInt(4, 9);
+    q = `Diketahui persamaan garis regresi ŷ = ${a} + ${b}x. Tentukan prediksi ŷ jika x = ${x}!`;
+    sol = `<p>ŷ = ${a} + ${b}(${x}) = <strong>${a + b * x}</strong>.</p>`;
+  } else if (key === 'XII-1') {
+    const n = randInt(6, 9), pVal = n * (n - 1);
+    q = `Dari ${n} pengurus OSIS dipilih Ketua & Bendahara (Permutasi) vs 2 panitia setara (Kombinasi). Hitung hasilnya!`;
+    sol = `<p>P(${n}, 2) = <strong>${pVal}</strong> | C(${n}, 2) = <strong>${pVal / 2}</strong>.</p>`;
+  } else {
+    q = videoModules[grade][idx].exampleQ;
+    sol = videoModules[grade][idx].exampleSol;
+  }
+  document.getElementById('mr-example-q').textContent = q;
+  document.getElementById('mr-example-sol').innerHTML = sol;
+}
+
+/* ==================== STUDIO VIDEO & ANIMASI ==================== */
+let currentVGrade = 'X', currentVIdx = 0, storyTick = 0, isStoryPaused = false;
+function toggleStoryAnimPause() {
+  isStoryPaused = !isStoryPaused;
+  const btn = document.getElementById('btn-toggle-anim');
+  if (btn) {
+    btn.innerHTML = isStoryPaused
+      ? `<i data-lucide="play" class="w-3.5 h-3.5 text-emerald-600"></i> <span>Lanjutkan</span>`
+      : `<i data-lucide="pause" class="w-3.5 h-3.5"></i> <span>Jeda Animasi</span>`;
+    lucide.createIcons();
+  }
+}
+
+function selectVideoGrade(grade) {
+  currentVGrade = grade; currentVIdx = 0;
+  const vBadge = document.getElementById('video-active-badge');
+  if (vBadge) {
+    vBadge.innerHTML = `<i data-lucide="clapperboard" class="w-3.5 h-3.5"></i> Modul Video: Kelas ${grade} (3 Materi)`;
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  }
+  renderVideoSidebar(); selectVideoTopic(0);
+}
+
+function renderVideoSidebar() {
+  document.getElementById('vlist-title').textContent = `Daftar Sub-Materi Kelas ${currentVGrade}`;
+  const listWrap = document.getElementById('vtopic-list');
+  listWrap.innerHTML = '';
+  videoModules[currentVGrade].forEach((m, idx) => {
+    const active = idx === currentVIdx;
+    const btn = document.createElement('button');
+    btn.className = `w-full text-left p-3.5 rounded-lg border transition-all flex items-center justify-between gap-2 ${active ? 'font-bold' : 'arch-elevated'}`;
+    if (active) {
+      btn.style.background = 'var(--primary-soft)';
+      btn.style.borderColor = 'var(--primary)';
+      btn.style.color = 'var(--primary-soft-text)';
+    }
+    btn.innerHTML = `
+      <div>
+        <div class="text-xs font-semibold">${idx + 1}. ${m.title}</div>
+        <div class="text-[11px] font-mono text-[#5F6368] mt-0.5">${m.ytUrl ? '● Video Terpasang' : '○ Materi & Animasi Siap'}</div>
+      </div>
+      <span class="text-xs font-mono">▶</span>
+    `;
+    btn.onclick = () => selectVideoTopic(idx);
+    listWrap.appendChild(btn);
+  });
+}
+
+function selectVideoTopic(idx) {
+  currentVIdx = idx; storyTick = 0;
+  renderVideoSidebar();
+  const mod = videoModules[currentVGrade][idx];
+  document.getElementById('active-vbadge').textContent = mod.code;
+  document.getElementById('active-vtitle').textContent = mod.title;
+  document.getElementById('active-vdesc').textContent = mod.desc;
+  document.getElementById('active-vformula').innerHTML = mod.formula;
+  document.getElementById('active-vfullmateri').innerHTML = `
+    <div class="space-y-2">${mod.conceptHTML}</div>
+    <div class="arch-elevated p-3.5 font-mono text-xs space-y-1">${mod.formulaDetailHTML}</div>
+    <div class="arch-surface p-4 space-y-1.5">
+      <div class="font-semibold" style="color: var(--primary);">Contoh Soal:</div>
+      <div>${mod.exampleQ}</div>
+      <div class="font-semibold text-emerald-600 pt-1">Pembahasan:</div>
+      <div>${mod.exampleSol}</div>
+    </div>
+  `;
+  document.getElementById('yt-input').value = mod.ytUrl || '';
+  renderYoutubePlayer(mod.ytUrl, mod.title);
+}
+
+function extractYoutubeId(url) {
+  if (!url) return null;
+  const regExp = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|v\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+  const match = url.match(regExp);
+  if (match && match[1]) return match[1];
+  if (/^[a-zA-Z0-9_-]{11}$/.test(url.trim())) return url.trim();
+  return null;
+}
+
+function renderYoutubePlayer(url, title) {
+  const frameWrap = document.getElementById('yt-frame-wrap');
+  const videoId = extractYoutubeId(url);
+  if (videoId) {
+    const embedSrc = `https://www.youtube.com/embed/${videoId}?rel=0&playsinline=1&controls=1&modestbranding=1`;
+    frameWrap.innerHTML = `
+      <div class="relative w-full h-[235px] sm:h-[250px] flex flex-col bg-black rounded-lg overflow-hidden">
+        <iframe
+          class="w-full h-full border-0"
+          src="${embedSrc}"
+          title="${title}"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+    `;
+    return;
+  }
+  frameWrap.innerHTML = `
+    <div class="space-y-1 p-3">
+      <p class="text-xs font-medium">Slot Video: ${title}</p>
+      <p class="text-[11px] text-[#5F6368]">Tempel tautan YouTube di atas (mode Guru), atau jalankan Animasi Konsep di samping.</p>
+    </div>
+  `;
+}
+
+function openVideoTopic(grade, idx) { navTo('video'); selectVideoGrade(grade); selectVideoTopic(idx); }
+function restartStoryAnim() { storyTick = 0; }
+
+/* ==================== SINKRONISASI FIREBASE ==================== */
+const DEFAULT_FIREBASE_URL = 'https://probaverse-2c1ad-default-rtdb.firebaseio.com';
+function getFirebaseUrl() {
+  const saved = localStorage.getItem('probaverse_firebase_url');
+  return (saved !== null ? saved : DEFAULT_FIREBASE_URL).trim().replace(/\/$/, '');
+}
+function toggleFirebaseGuide() { document.getElementById('firebase-guide-box')?.classList.toggle('hidden'); }
+function updateSyncBadges(isCloud, statusText) {
+  const ytSync = document.getElementById('yt-sync-status');
+  const cloudBadge = document.getElementById('cloud-badge-status');
+  if (ytSync) ytSync.textContent = statusText || (isCloud ? '● Tersinkron ke Cloud' : '● Penyimpanan Lokal');
+  if (cloudBadge) cloudBadge.textContent = isCloud ? '● Cloud Aktif' : 'Mode Lokal';
+}
+function getSavedVideoMap() {
+  try { return JSON.parse(localStorage.getItem('probaverse_video_links') || '{}'); } catch (e) { return {}; }
+}
+function applyVideoMapToModules(mapObj) {
+  if (!mapObj || typeof mapObj !== 'object') return;
+  ['X', 'XI', 'XII'].forEach(g => { videoModules[g].forEach((mod, idx) => { mod.ytUrl = mapObj[`${g}_${idx}`] || ''; }); });
+}
+applyVideoMapToModules(getSavedVideoMap());
+
+async function pushDataToCloud(path, payload) {
+  const baseUrl = getFirebaseUrl();
+  if (!baseUrl) return false;
+  try {
+    const res = await fetch(`${baseUrl}/probaverse/${path}.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    return res.ok;
+  } catch (e) { return false; }
+}
+
+async function pullAllFromCloud() {
+  const baseUrl = getFirebaseUrl();
+  const inputEl = document.getElementById('firebase-db-url');
+  if (inputEl && baseUrl) inputEl.value = baseUrl;
+  if (!baseUrl) { updateSyncBadges(false); return; }
+  try {
+    const res = await fetch(`${baseUrl}/probaverse.json`);
+    if (!res.ok) throw new Error('Fetch failed');
+    const data = await res.json();
+    updateSyncBadges(true);
+    if (data && data.videos) {
+      localStorage.setItem('probaverse_video_links', JSON.stringify(data.videos));
+      applyVideoMapToModules(data.videos);
+      renderVideoSidebar();
+      const activeMod = videoModules[currentVGrade][currentVIdx];
+      if (activeMod) renderYoutubePlayer(activeMod.ytUrl, activeMod.title);
+    }
+    if (data && Array.isArray(data.customQuestions)) localStorage.setItem('probaverse_custom_questions', JSON.stringify(data.customQuestions));
+    if (data && data.config && data.config.teacherPin) { TEACHER_PIN = String(data.config.teacherPin); localStorage.setItem('probaverse_teacher_pin', TEACHER_PIN); }
+    if (data && data.scores && userRole === 'guru') {
+      const normalizedScores = Array.isArray(data.scores) ? data.scores : Object.values(data.scores).reverse();
+      localStorage.setItem('probaverse_student_scores', JSON.stringify(normalizedScores));
+      renderTeacherPanel();
+    }
+    if (data && data.studentProgress && userRole === 'guru') {
+      localStorage.setItem('probaverse_student_profiles', JSON.stringify(data.studentProgress));
+      renderTeacherPanel();
+    }
+    if (data && data.accessLogs && userRole === 'guru') {
+      const normalizedLogs = Array.isArray(data.accessLogs) ? data.accessLogs : Object.values(data.accessLogs).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      localStorage.setItem('probaverse_access_logs', JSON.stringify(normalizedLogs));
+      renderTeacherPanel();
+    }
+  } catch (e) { updateSyncBadges(false, '⚠ Gagal terhubung ke Cloud'); }
+}
+
+async function saveFirebaseConfig() {
+  if (userRole !== 'guru') return;
+  const rawUrl = document.getElementById('firebase-db-url')?.value.trim().replace(/\/$/, '');
+  if (!rawUrl || !rawUrl.startsWith('https://')) return alert('Masukkan URL Firebase yang valid');
+  localStorage.setItem('probaverse_firebase_url', rawUrl);
+  const ok1 = await pushDataToCloud('videos', getSavedVideoMap());
+  await pushDataToCloud('customQuestions', getCustomTeacherQuestions());
+  if (ok1) { updateSyncBadges(true); alert('Berhasil terhubung ke Firebase!'); }
+  else alert('Gagal mengirim data ke Firebase.');
+}
+async function seedInitialDatabase() {
+  if (userRole !== 'guru') return;
+  const baseUrl = getFirebaseUrl();
+  if (!baseUrl) return alert('Masukkan URL Firebase terlebih dahulu.');
+  try {
+    const res = await fetch(`${baseUrl}/probaverse.json`, {
+      method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ config: { appName: 'PROBAVERSE SMA', teacherPin: TEACHER_PIN }, videos: getSavedVideoMap(), customQuestions: getCustomTeacherQuestions() })
+    });
+    if (res.ok) alert('Struktur database PROBAVERSE berhasil diterapkan!');
+  } catch (e) {}
+}
+function disconnectFirebase() {
+  if (userRole !== 'guru') return;
+  localStorage.removeItem('probaverse_firebase_url');
+  updateSyncBadges(false);
+}
+async function saveAndLoadYoutube() {
+  const url = document.getElementById('yt-input').value.trim();
+  if (!extractYoutubeId(url)) return alert('Tautan YouTube tidak dikenali.');
+  videoModules[currentVGrade][currentVIdx].ytUrl = url;
+  const mapObj = getSavedVideoMap(); mapObj[`${currentVGrade}_${currentVIdx}`] = url;
+  localStorage.setItem('probaverse_video_links', JSON.stringify(mapObj));
+  renderVideoSidebar(); renderYoutubePlayer(url, videoModules[currentVGrade][currentVIdx].title);
+  if (getFirebaseUrl()) await pushDataToCloud('videos', mapObj);
+}
+async function removeYoutubeVideo() {
+  if (userRole !== 'guru') return;
+  videoModules[currentVGrade][currentVIdx].ytUrl = '';
+  document.getElementById('yt-input').value = '';
+  const mapObj = getSavedVideoMap(); delete mapObj[`${currentVGrade}_${currentVIdx}`];
+  localStorage.setItem('probaverse_video_links', JSON.stringify(mapObj));
+  renderVideoSidebar(); renderYoutubePlayer('', videoModules[currentVGrade][currentVIdx].title);
+  if (getFirebaseUrl()) await pushDataToCloud('videos', mapObj);
+}
+
+/* ==================== 9 ANIMASI KANVAS ==================== */
+const sCanvas = document.getElementById('storyCanvas'), sCtx = sCanvas.getContext('2d');
+function animateStory() {
+  if (!isStoryPaused) storyTick += 0.035;
+  sCtx.clearRect(0, 0, 360, 220);
+  sCtx.fillStyle = '#0A0C10'; sCtx.fillRect(0, 0, 360, 220);
+
+  if (currentVGrade === 'X' && currentVIdx === 0) {
+    sCtx.fillStyle = '#38bdf8'; sCtx.font = '600 12px "Inter", sans-serif'; sCtx.fillText('Ruang Sampel Dadu: n(S) = 6', 16, 24);
+    const activeDie = Math.floor(storyTick * 1.5) % 6;
+    for (let i = 0; i < 6; i++) {
+      const bx = 20 + i * 54, isPrime = (i + 1 === 2 || i + 1 === 3 || i + 1 === 5);
+      sCtx.fillStyle = i === activeDie ? '#f59e0b' : (isPrime ? 'rgba(16,185,129,0.25)' : '#171B24');
+      sCtx.fillRect(bx, 66, 44, 48);
+      sCtx.strokeStyle = isPrime ? '#10b981' : '#32394A'; sCtx.strokeRect(bx, 66, 44, 48);
+      sCtx.fillStyle = '#fff'; sCtx.font = '700 16px "JetBrains Mono", monospace'; sCtx.fillText(i + 1, bx + 17, 96);
+    }
+    sCtx.fillStyle = '#6ee7b7'; sCtx.font = '11px "Inter", sans-serif'; sCtx.fillText('Hijau = Kejadian Prima {2, 3, 5} → P(A) = 3/6 = 0,5', 24, 158);
+  } else if (currentVGrade === 'X' && currentVIdx === 1) {
+    sCtx.fillStyle = '#38bdf8'; sCtx.font = '600 12px "Inter", sans-serif'; sCtx.fillText('Saling Lepas: Tidak Ada Irisan (A ∩ B = ∅)', 16, 24);
+    const x1 = 128 + Math.sin(storyTick) * 14, x2 = 232 - Math.sin(storyTick) * 14;
+    sCtx.fillStyle = 'rgba(239,68,68,0.45)'; sCtx.beginPath(); sCtx.arc(x1, 112, 42, 0, Math.PI * 2); sCtx.fill();
+    sCtx.fillStyle = 'rgba(59,130,246,0.45)'; sCtx.beginPath(); sCtx.arc(x2, 112, 42, 0, Math.PI * 2); sCtx.fill();
+    sCtx.fillStyle = '#fff'; sCtx.font = '700 14px "Inter", sans-serif'; sCtx.fillText('A', x1 - 5, 117); sCtx.fillText('B', x2 - 5, 117);
+  } else if (currentVGrade === 'X' && currentVIdx === 2) {
+    sCtx.fillStyle = '#38bdf8'; sCtx.font = '600 12px "Inter", sans-serif'; sCtx.fillText('Tidak Saling Lepas: Ada Irisan (A ∩ B ≠ ∅)', 16, 24);
+    const offset = Math.sin(storyTick) * 7;
+    sCtx.fillStyle = 'rgba(239,68,68,0.45)'; sCtx.beginPath(); sCtx.arc(154 - offset, 112, 44, 0, Math.PI * 2); sCtx.fill();
+    sCtx.fillStyle = 'rgba(16,185,129,0.45)'; sCtx.beginPath(); sCtx.arc(206 + offset, 112, 44, 0, Math.PI * 2); sCtx.fill();
+    sCtx.fillStyle = '#fcd34d'; sCtx.font = '700 11px "JetBrains Mono", monospace'; sCtx.fillText('A∩B', 170, 116);
+  } else if (currentVGrade === 'XI' && currentVIdx === 0) {
+    sCtx.fillStyle = '#fbbf24'; sCtx.font = '600 12px "Inter", sans-serif'; sCtx.fillText('Diagram Pencar: Pola Sebaran Titik (x, y)', 16, 24);
+    sCtx.strokeStyle = '#32394A'; sCtx.beginPath(); sCtx.moveTo(40, 42); sCtx.lineTo(40, 178); sCtx.lineTo(325, 178); sCtx.stroke();
+    for (let i = 1; i <= 8; i++) {
+      const px = 40 + i * 32, py = 172 - i * 15 + Math.sin(storyTick * 1.4 + i) * 8;
+      sCtx.fillStyle = '#38bdf8'; sCtx.beginPath(); sCtx.arc(px, py, 4.5, 0, Math.PI * 2); sCtx.fill();
+    }
+  } else if (currentVGrade === 'XI' && currentVIdx === 1) {
+    sCtx.fillStyle = '#fbbf24'; sCtx.font = '600 12px "Inter", sans-serif'; sCtx.fillText('Garis Regresi Linear: ŷ = a + bx', 16, 24);
+    const prog = (Math.sin(storyTick * 0.8) + 1) / 2;
+    sCtx.strokeStyle = '#10b981'; sCtx.lineWidth = 2.5; sCtx.beginPath(); sCtx.moveTo(40, 175); sCtx.lineTo(40 + 275 * prog, 175 - 118 * prog); sCtx.stroke();
+  } else if (currentVGrade === 'XI' && currentVIdx === 2) {
+    sCtx.fillStyle = '#fbbf24'; sCtx.font = '600 12px "Inter", sans-serif'; sCtx.fillText('Hukum Bilangan Besar → Kurva Lonceng', 16, 24);
+    const heights = [12, 26, 52, 86, 108, 86, 52, 26, 12], wave = (Math.sin(storyTick) + 1) / 2 * 0.35 + 0.65;
+    heights.forEach((h, idx) => { sCtx.fillStyle = idx === 4 ? '#f59e0b' : '#38bdf8'; sCtx.fillRect(42 + idx * 31, 178 - h * wave, 22, h * wave); });
+  } else if (currentVGrade === 'XII' && currentVIdx === 0) {
+    sCtx.fillStyle = '#10b981'; sCtx.font = '600 12px "Inter", sans-serif'; sCtx.fillText('Aturan Pengisian Tempat: 4 × 3 × 2 = 24 Cara', 16, 24);
+    [4, 3, 2].forEach((val, idx) => {
+      const pulse = Math.sin(storyTick * 2 + idx) * 3;
+      sCtx.fillStyle = '#171B24'; sCtx.fillRect(48 + idx * 96, 64 - pulse, 66, 70);
+      sCtx.strokeStyle = '#10b981'; sCtx.strokeRect(48 + idx * 96, 64 - pulse, 66, 70);
+      sCtx.fillStyle = '#fff'; sCtx.font = '700 24px "JetBrains Mono", monospace'; sCtx.fillText(val, 74 + idx * 96, 108 - pulse);
+    });
+  } else if (currentVGrade === 'XII' && currentVIdx === 1) {
+    sCtx.fillStyle = '#10b981'; sCtx.font = '600 12px "Inter", sans-serif'; sCtx.fillText('Permutasi (AB ≠ BA) vs Kombinasi (AB = BA)', 16, 24);
+    const swap = Math.sin(storyTick) > 0;
+    sCtx.fillStyle = '#ef4444'; sCtx.beginPath(); sCtx.arc(swap ? 74 : 122, 100, 18, 0, Math.PI * 2); sCtx.fill();
+    sCtx.fillStyle = '#3b82f6'; sCtx.beginPath(); sCtx.arc(swap ? 122 : 74, 100, 18, 0, Math.PI * 2); sCtx.fill();
+  } else {
+    sCtx.fillStyle = '#10b981'; sCtx.font = '600 12px "Inter", sans-serif'; sCtx.fillText('Peluang Bersyarat: Ruang Sampel Menyempit ke B', 16, 24);
+    const shrink = 52 - Math.abs(Math.sin(storyTick * 0.7)) * 11;
+    sCtx.fillStyle = 'rgba(56,189,248,0.22)'; sCtx.beginPath(); sCtx.arc(180, 107, shrink, 0, Math.PI * 2); sCtx.fill();
+    sCtx.fillStyle = '#f59e0b'; sCtx.beginPath(); sCtx.arc(180, 107, 20, 0, Math.PI * 2); sCtx.fill();
+  }
+  requestAnimationFrame(animateStory);
+}
+selectVideoGrade('X');
+openMateriReader('X', 0);
+animateStory();
+
+/* ==================== SIMULATOR KELAS X, XI, XII ==================== */
+const wheelCanvas = document.getElementById('wheelCanvas'), wCtx = wheelCanvas.getContext('2d');
+let sectors = [
+  { label: 'Merah', color: '#ef4444' }, { label: 'Biru', color: '#3b82f6' },
+  { label: 'Hijau', color: '#10b981' }, { label: 'Kuning', color: '#f59e0b' },
+  { label: 'Merah', color: '#ef4444' }, { label: 'Slate', color: '#64748b' }
+];
+let wheelRedTarget = 2, wheelAngle = 0, wheelCounts = { Merah: 0, Biru: 0, Hijau: 0, Kuning: 0, Slate: 0 }, totalSpins = 0, spinning = false;
+
+function updateWheelConfig() {
+  const redCount = parseInt(document.getElementById('wheel-red-count')?.value || '2', 10);
+  wheelRedTarget = redCount;
+  const nonRedPool = [
+    { label: 'Biru', color: '#3b82f6' }, { label: 'Hijau', color: '#10b981' },
+    { label: 'Kuning', color: '#f59e0b' }, { label: 'Slate', color: '#64748b' }, { label: 'Ungu', color: '#8b5cf6' }
+  ];
+  const nextSectors = []; let nrIdx = 0;
+  for (let i = 0; i < 6; i++) {
+    if (i < redCount) nextSectors.push({ label: 'Merah', color: '#ef4444' });
+    else nextSectors.push(nonRedPool[nrIdx++ % nonRedPool.length]);
+  }
+  sectors = nextSectors;
+  const badge = document.getElementById('wheel-theo-badge');
+  if (badge) badge.textContent = `Teoretis Merah: ${((redCount / 6) * 100).toFixed(1)}%`;
+  resetWheel(); drawWheel();
+}
+
+function drawWheel() {
+  const cx = 130, cy = 130, r = 114, arc = (2 * Math.PI) / sectors.length;
+  wCtx.clearRect(0, 0, 260, 260);
+  sectors.forEach((s, i) => {
+    const start = wheelAngle + i * arc;
+    wCtx.beginPath(); wCtx.moveTo(cx, cy); wCtx.arc(cx, cy, r, start, start + arc);
+    wCtx.fillStyle = s.color; wCtx.fill();
+    wCtx.strokeStyle = '#0A0C10'; wCtx.lineWidth = 2; wCtx.stroke();
+    wCtx.save(); wCtx.translate(cx, cy); wCtx.rotate(start + arc / 2);
+    wCtx.fillStyle = '#fff'; wCtx.font = '600 12px "Inter", sans-serif'; wCtx.fillText(s.label, r * 0.45, 4); wCtx.restore();
+  });
+  wCtx.beginPath(); wCtx.moveTo(cx - 9, 4); wCtx.lineTo(cx + 9, 4); wCtx.lineTo(cx, 20); wCtx.fillStyle = '#fff'; wCtx.fill();
+}
+drawWheel();
+
+function getSectorAtTop(angle) {
+  const arc = (2 * Math.PI) / sectors.length;
+  const norm = ((1.5 * Math.PI - angle) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+  return sectors[Math.floor(norm / arc)].label;
+}
+function spinWheel(times) {
+  if (spinning) return;
+  if (times > 1) {
+    for (let i = 0; i < times; i++) { wheelAngle += Math.random() * Math.PI * 2; wheelCounts[getSectorAtTop(wheelAngle)]++; totalSpins++; }
+    drawWheel(); updateWheelStats(getSectorAtTop(wheelAngle)); return;
+  }
+  spinning = true; let velocity = 0.35 + Math.random() * 0.25;
+  function anim() {
+    wheelAngle += velocity; velocity *= 0.965; drawWheel();
+    if (velocity > 0.004) requestAnimationFrame(anim);
+    else { spinning = false; const res = getSectorAtTop(wheelAngle); wheelCounts[res]++; totalSpins++; updateWheelStats(res); }
+  }
+  anim();
+}
+function updateWheelStats(last) {
+  const pMerah = totalSpins ? ((wheelCounts.Merah / totalSpins) * 100).toFixed(1) : 0;
+  const theoPct = ((wheelRedTarget / 6) * 100).toFixed(1);
+  document.getElementById('wheel-stats').innerHTML = `Total Putaran: <strong>${totalSpins}</strong> | Hasil Terakhir: <strong>${last}</strong><br>Empiris Merah: <strong>${wheelCounts.Merah}/${totalSpins} (${pMerah}%)</strong> vs Teoretis: <strong>${theoPct}%</strong>`;
+}
+function resetWheel() {
+  wheelCounts = { Merah: 0, Biru: 0, Hijau: 0, Kuning: 0, Slate: 0, Ungu: 0 }; totalSpins = 0;
+  document.getElementById('wheel-stats').innerHTML = `Total Putaran: 0 | Hasil Terakhir: -`;
+}
+
+let diceTotal = 0, diceSuccess = 0;
+function rollDice(times) {
+  const d1 = document.getElementById('die1'), d2 = document.getElementById('die2');
+  if (times > 1) {
+    let a = 1, b = 1;
+    for (let i = 0; i < times; i++) { a = Math.floor(Math.random() * 6) + 1; b = Math.floor(Math.random() * 6) + 1; diceTotal++; if (a + b === 7 || a === b) diceSuccess++; }
+    d1.textContent = a; d2.textContent = b; updateDiceEventTag(a, b); updateDiceStats(); return;
+  }
+  d1.classList.add('rolling'); d2.classList.add('rolling');
+  setTimeout(() => {
+    d1.classList.remove('rolling'); d2.classList.remove('rolling');
+    const a = Math.floor(Math.random() * 6) + 1, b = Math.floor(Math.random() * 6) + 1;
+    d1.textContent = a; d2.textContent = b; diceTotal++;
+    if (a + b === 7 || a === b) diceSuccess++;
+    updateDiceEventTag(a, b); updateDiceStats();
+  }, 400);
+}
+function updateDiceEventTag(a, b) {
+  const tag = document.getElementById('dice-event-tag');
+  if (!tag) return;
+  const sum = a + b;
+  if (sum === 7) tag.textContent = `Jumlah: 7 (${a}+${b}) → Kejadian A Terpenuhi!`;
+  else if (a === b) tag.textContent = `Dadu Kembar (${a},${b}) → Kejadian B Terpenuhi!`;
+  else tag.textContent = `Jumlah: ${sum} (Bukan A maupun B)`;
+}
+function updateDiceStats() {
+  const pct = diceTotal ? ((diceSuccess / diceTotal) * 100).toFixed(1) : 0;
+  document.getElementById('dice-stats').innerHTML = `Total Lemparan: <strong>${diceTotal}</strong><br>Kejadian Jumlah 7 atau Kembar: <strong>${diceSuccess}</strong> (Empiris: <strong>${pct}%</strong> vs Teoretis: <strong>33.3%</strong>)`;
+}
+function resetDice() { diceTotal = 0; diceSuccess = 0; updateDiceStats(); }
+
+const gCanvas = document.getElementById('galtonCanvas'), gCtx = gCanvas.getContext('2d');
+const rows = 8; let bins = new Array(rows + 1).fill(0), activeBalls = [], galtonTotal = 0;
+function dropGaltonBalls(count) {
+  for (let i = 0; i < count; i++) setTimeout(() => activeBalls.push({ x: 190, y: 14, row: 0, bin: 0, targetX: 190, targetY: 36 }), i * 32);
+}
+function resetGalton() {
+  bins = new Array(rows + 1).fill(0); activeBalls = []; galtonTotal = 0;
+  document.getElementById('galton-info').textContent = 'Total Bola Dijatuhkan: 0 | Rata-Rata Empiris: - (Teoretis μ = 4.00)';
+}
+function drawGalton() {
+  gCtx.clearRect(0, 0, 380, 280);
+  const startY = 36, gapY = 20, gapX = 28;
+  gCtx.fillStyle = '#6B7280';
+  for (let r = 0; r < rows; r++) for (let c = 0; c <= r; c++) { gCtx.beginPath(); gCtx.arc(190 + (c - r / 2) * gapX, startY + r * gapY, 2.8, 0, Math.PI * 2); gCtx.fill(); }
+  const maxBin = Math.max(10, ...bins);
+  for (let b = 0; b <= rows; b++) {
+    const bx = 190 + (b - rows / 2) * gapX - 10, h = (bins[b] / maxBin) * 68;
+    gCtx.fillStyle = '#3b82f6'; gCtx.fillRect(bx, 272 - h, 20, h);
+    gCtx.fillStyle = '#E5E7EB'; gCtx.font = '10px "JetBrains Mono", monospace';
+    if (bins[b] > 0) gCtx.fillText(bins[b], bx + 3, 268 - h);
+  }
+  for (let i = activeBalls.length - 1; i >= 0; i--) {
+    const ball = activeBalls[i];
+    ball.x += (ball.targetX - ball.x) * 0.28; ball.y += (ball.targetY - ball.y) * 0.28;
+    gCtx.beginPath(); gCtx.arc(ball.x, ball.y, 4, 0, Math.PI * 2); gCtx.fillStyle = '#f59e0b'; gCtx.fill();
+    if (Math.abs(ball.y - ball.targetY) < 1.5) {
+      if (ball.row < rows) {
+        ball.bin += Math.random() < 0.5 ? 1 : 0; ball.row++;
+        ball.targetX = 190 + (ball.bin - ball.row / 2) * gapX; ball.targetY = startY + ball.row * gapY;
+      } else {
+        bins[ball.bin]++; galtonTotal++;
+        const weightedSum = bins.reduce((acc, cnt, idx) => acc + cnt * idx, 0);
+        document.getElementById('galton-info').textContent = `Total Bola Dijatuhkan: ${galtonTotal} | Rata-Rata Empiris: ${(weightedSum / galtonTotal).toFixed(2)} (Teoretis μ = 4.00)`;
+        activeBalls.splice(i, 1);
+      }
+    }
+  }
+  requestAnimationFrame(drawGalton);
+}
+drawGalton();
+
+const rCanvas = document.getElementById('regCanvas'), rCtx = rCanvas.getContext('2d');
+let regPoints = [{ x: 50, y: 225 }, { x: 105, y: 190 }, { x: 160, y: 155 }, { x: 220, y: 120 }, { x: 280, y: 85 }, { x: 330, y: 55 }];
+rCanvas.addEventListener('click', (e) => {
+  const rect = rCanvas.getBoundingClientRect();
+  regPoints.push({ x: (e.clientX - rect.left) * (rCanvas.width / rect.width), y: (e.clientY - rect.top) * (rCanvas.height / rect.height) });
+  drawRegression();
+});
+function presetRegression(type) {
+  regPoints = type === 'pos'
+    ? [{x:45,y:230},{x:95,y:195},{x:150,y:160},{x:210,y:125},{x:275,y:85},{x:335,y:50}]
+    : [{x:45,y:50},{x:100,y:88},{x:160,y:130},{x:220,y:170},{x:280,y:208},{x:335,y:240}];
+  drawRegression();
+}
+function clearRegression() { regPoints = []; drawRegression(); }
+function drawRegression() {
+  rCtx.clearRect(0, 0, 380, 280);
+  rCtx.strokeStyle = 'rgba(255,255,255,0.06)';
+  for (let i = 30; i < 380; i += 35) { rCtx.beginPath(); rCtx.moveTo(i, 0); rCtx.lineTo(i, 280); rCtx.stroke(); }
+  for (let j = 30; j < 280; j += 35) { rCtx.beginPath(); rCtx.moveTo(0, j); rCtx.lineTo(380, j); rCtx.stroke(); }
+  regPoints.forEach(p => { rCtx.beginPath(); rCtx.arc(p.x, p.y, 5, 0, Math.PI * 2); rCtx.fillStyle = '#f59e0b'; rCtx.fill(); });
+  if (regPoints.length >= 2) {
+    const n = regPoints.length; let sumX = 0, sumY = 0, sumXY = 0, sumX2 = 0, sumY2 = 0;
+    regPoints.forEach(p => { const mx = p.x / 35, my = (280 - p.y) / 28; sumX += mx; sumY += my; sumXY += mx * my; sumX2 += mx * mx; sumY2 += my * my; });
+    const denom = (n * sumX2 - sumX * sumX), denomY = (n * sumY2 - sumY * sumY);
+    const b = denom !== 0 ? (n * sumXY - sumX * sumY) / denom : 0, a = (sumY - b * sumX) / n;
+    const rDenom = Math.sqrt(Math.max(0, denom * denomY)), rCorr = rDenom !== 0 ? (n * sumXY - sumX * sumY) / rDenom : 0;
+    rCtx.beginPath(); rCtx.moveTo(0, 280 - a * 28); rCtx.lineTo(380, 280 - (a + b * (380 / 35)) * 28);
+    rCtx.strokeStyle = '#10b981'; rCtx.lineWidth = 2.5; rCtx.stroke();
+    document.getElementById('reg-equation').innerHTML = `Persamaan: <strong>ŷ = ${a.toFixed(2)} ${b >= 0 ? '+' : '-'} ${Math.abs(b).toFixed(2)}x</strong> | Korelasi <strong>r = ${rCorr.toFixed(2)}</strong>`;
+    const pxInput = parseFloat(document.getElementById('reg-predict-x')?.value || '5');
+    const predOut = document.getElementById('reg-predict-out');
+    if (predOut && !isNaN(pxInput)) predOut.textContent = `Prediksi ŷ(${pxInput}) = ${(a + b * pxInput).toFixed(2)}`;
+  } else {
+    document.getElementById('reg-equation').textContent = 'Klik minimal 2 titik pada grafik untuk menghitung regresi';
+  }
+}
+drawRegression();
+
+const ballColors = ['#ef4444', '#3b82f6', '#10b981', '#f59e0b', '#64748b'], ballLabels = ['A', 'B', 'C', 'D', 'E'];
+function getPermutations(arr, r) {
+  if (r === 1) return arr.map(v => [v]);
+  const res = []; arr.forEach((v, i) => getPermutations(arr.slice(0, i).concat(arr.slice(i + 1)), r - 1).forEach(p => res.push([v, ...p])));
+  return res;
+}
+function getCombinations(arr, r) {
+  if (r === 1) return arr.map(v => [v]);
+  const res = []; arr.forEach((v, i) => getCombinations(arr.slice(i + 1), r - 1).forEach(c => res.push([v, ...c])));
+  return res;
+}
+function renderCombinatorics() {
+  const n = parseInt(document.getElementById('comb-n').value), r = parseInt(document.getElementById('comb-r').value);
+  const items = Array.from({ length: n }, (_, i) => i);
+  const perms = getPermutations(items, r), combs = getCombinations(items, r);
+  document.getElementById('perm-formula').textContent = `P(${n},${r}) = ${perms.length}`;
+  document.getElementById('comb-formula').textContent = `C(${n},${r}) = ${combs.length}`;
+  const pStage = document.getElementById('perm-stage'), cStage = document.getElementById('comb-stage');
+  pStage.innerHTML = ''; cStage.innerHTML = '';
+  perms.slice(0, 24).forEach((g, idx) => setTimeout(() => {
+    const chip = document.createElement('div'); chip.className = 'combo-chip';
+    chip.innerHTML = g.map(i => `<span class="ball-token" style="background:${ballColors[i]}">${ballLabels[i]}</span>`).join('');
+    pStage.appendChild(chip);
+  }, idx * 25));
+  combs.forEach((g, idx) => setTimeout(() => {
+    const chip = document.createElement('div'); chip.className = 'combo-chip';
+    chip.innerHTML = g.map(i => `<span class="ball-token" style="background:${ballColors[i]}">${ballLabels[i]}</span>`).join('');
+    cStage.appendChild(chip);
+  }, idx * 45));
+}
+renderCombinatorics();
+
+/* ==================== GAME BRANKAS & KUIS ==================== */
+function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function fisherYatesShuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; }
+  return copy;
+}
+
+let vaultMissions = [], currentMission = 0, dialVals = [0, 0, 0], gameScore = 0, gameTries = 5;
+function generateDynamicVaultMissions() {
+  return [
+    { clue: '<strong>Misi 1:</strong> Digit 1 = Ruang sampel 1 koin (2) | Digit 2 = Mata dadu prima pada 1 dadu (3) | Digit 3 = Banyak kartu As dalam 1 set bridge (4).', code: [2, 3, 4] },
+    { clue: '<strong>Misi 2:</strong> Digit 1 = Prediksi ŷ = 2 + 3x saat x = 1 (5) | Digit 2 = Intersep garis ŷ = 6 + 4x (6) | Digit 3 = Kolom pusat Galton 8 baris paku (4).', code: [5, 6, 4] },
+    { clue: '<strong>Misi 3:</strong> Digit 1 = Kombinasi C(4, 1) (4) | Digit 2 = Permutasi P(3, 2) (6) | Digit 3 = Nilai 3! (6).', code: [4, 6, 6] }
+  ];
+}
+function initGame() { vaultMissions = generateDynamicVaultMissions(); currentMission = 0; gameScore = 0; gameTries = 5; dialVals = [0, 0, 0]; renderGame(); }
+function renderGame() {
+  document.getElementById('game-level').textContent = `${currentMission + 1} / ${vaultMissions.length}`;
+  document.getElementById('game-score').textContent = gameScore;
+  document.getElementById('game-tries').textContent = gameTries;
+  document.getElementById('game-clue-box').innerHTML = vaultMissions[currentMission].clue;
+  dialVals.forEach((v, i) => document.getElementById('dial-' + i).textContent = v);
+  document.getElementById('game-feedback').textContent = '';
+}
+function changeDial(idx, delta) { dialVals[idx] = (dialVals[idx] + delta + 10) % 10; document.getElementById('dial-' + idx).textContent = dialVals[idx]; }
+function checkVault() {
+  const target = vaultMissions[currentMission].code, fb = document.getElementById('game-feedback');
+  if (dialVals.join('') === target.join('')) {
+    gameScore += 100;
+    if (currentMission < vaultMissions.length - 1) {
+      fb.className = 'text-sm font-medium text-emerald-600'; fb.textContent = '✓ Brankas terbuka! Lanjut ke misi berikutnya...';
+      currentMission++; dialVals = [0, 0, 0]; setTimeout(renderGame, 900);
+    } else {
+      fb.className = 'text-sm font-bold text-emerald-600'; fb.textContent = `★ Semua brankas terbuka! Skor Akhir: ${gameScore}`;
+      document.getElementById('game-score').textContent = gameScore;
+    }
+  } else {
+    gameTries--; document.getElementById('game-tries').textContent = gameTries;
+    if (gameTries <= 0) { fb.className = 'text-sm text-red-600'; fb.textContent = `✕ Kesempatan habis! Kode benar: ${target.join('-')}.`; setTimeout(initGame, 2200); }
+    else { fb.className = 'text-sm text-amber-600'; fb.textContent = '⚠ Kode belum tepat, coba periksa kembali perhitunganmu.'; }
+  }
+}
+
+function generateQuestionPool(gradeFilter, subtopicFilter = 'ALL') {
+  const pool = [
+    { grade: 'X', sub: '1.1', q: '[Kelas X • 1.1] Kotak berisi 5 bola merah dan 3 bola biru. Peluang terambil 1 bola BUKAN merah adalah...', correct: '3/8', wrongs: ['5/8', '5/3', '1/8'], explain: 'P(Bukan Merah) = 1 − 5/8 = 3/8.' },
+    { grade: 'X', sub: '1.2', q: '[Kelas X • 1.2] Pada pelemparan 1 dadu, peluang muncul mata dadu genap ATAU angka 5 adalah...', correct: '4/6', wrongs: ['3/6', '5/6', '2/6'], explain: 'P = 3/6 + 1/6 = 4/6.' },
+    { grade: 'X', sub: '1.3', q: '[Kelas X • 1.3] Dari 52 kartu bridge diambil 1 kartu acak. Peluang terambil kartu Merah ATAU As adalah...', correct: '28/52', wrongs: ['30/52', '26/52', '24/52'], explain: '26/52 + 4/52 − 2/52 = 28/52.' },
+    { grade: 'XI', sub: '2.1', q: '[Kelas XI • 2.1] Titik-titik diagram pencar naik dari kiri bawah ke kanan atas menunjukkan...', correct: 'Korelasi Positif (r > 0)', wrongs: ['Korelasi Negatif (r < 0)', 'Tidak Berkorelasi', 'Korelasi Nol'], explain: 'Kenaikan x diikuti kenaikan y.' },
+    { grade: 'XI', sub: '2.2', q: '[Kelas XI • 2.2] Persamaan garis regresi ŷ = 10 + 4x. Nilai prediksi ŷ saat x = 5 adalah...', correct: '30', wrongs: ['20', '19', '34'], explain: 'ŷ = 10 + 4(5) = 30.' },
+    { grade: 'XI', sub: '2.3', q: '[Kelas XI • 2.3] Pada papan Galton 8 baris paku (p = 0,5), nilai harapan μ berada di kolom ke-...', correct: 'Kolom ke-4', wrongs: ['Kolom ke-8', 'Kolom ke-2', 'Kolom ke-0'], explain: 'μ = n·p = 8 × 0,5 = 4.' },
+    { grade: 'XII', sub: '3.1', q: '[Kelas XII • 3.1] Tersedia 4 kemeja dan 3 celana berbeda. Banyak pasangan pakaian adalah...', correct: '12 pasangan', wrongs: ['7 pasangan', '16 pasangan', '9 pasangan'], explain: '4 × 3 = 12 pasangan.' },
+    { grade: 'XII', sub: '3.2', q: '[Kelas XII • 3.2] Dari 6 siswa dipilih 2 perwakilan tim olimpiade tanpa jabatan. Banyak cara adalah...', correct: '15 cara', wrongs: ['30 cara', '12 cara', '36 cara'], explain: 'C(6, 2) = (6 × 5) / 2 = 15.' },
+    { grade: 'XII', sub: '3.3', q: '[Kelas XII • 3.3] Kotak berisi 5 merah dan 3 putih. Diambil 2 bola tanpa pengembalian. Peluang pertama merah dan kedua putih adalah...', correct: '15/56', wrongs: ['15/64', '8/56', '5/7'], explain: '(5/8) × (3/7) = 15/56.' }
+  ];
+  let filtered = pool;
+  if (gradeFilter !== 'ALL') filtered = filtered.filter(i => i.grade === gradeFilter);
+  if (subtopicFilter !== 'ALL') filtered = filtered.filter(i => i.sub === subtopicFilter);
+  return fisherYatesShuffle(filtered.length ? filtered : pool).slice(0, 6);
+}
+
+let quizQuestions = [], qIndex = 0, qScore = 0, quizHistory = [], quizTimerInterval = null, quizElapsedSec = 0;
+function formatDuration(sec) { return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; }
+function startQuizTimer() {
+  clearInterval(quizTimerInterval); quizElapsedSec = 0;
+  quizTimerInterval = setInterval(() => { quizElapsedSec++; const el = document.getElementById('q-timer'); if (el) el.textContent = `⏱ ${formatDuration(quizElapsedSec)}`; }, 1000);
+}
+function getCustomTeacherQuestions() { try { return JSON.parse(localStorage.getItem('probaverse_custom_questions') || '[]'); } catch (e) { return []; } }
+function syncQuizSubtopicOptions() { autoPrepareFreshQuiz(); }
+
+function autoPrepareFreshQuiz() {
+  const gVal = document.getElementById('quiz-grade').value;
+  const sVal = document.getElementById('quiz-subtopic').value;
+  quizQuestions = generateQuestionPool(gVal, sVal).map(item => ({ ...item, shuffledOptions: fisherYatesShuffle([item.correct, ...item.wrongs]) }));
+  qIndex = 0; qScore = 0; quizHistory = [];
+  startQuizTimer();
+  document.getElementById('quiz-body').classList.remove('hidden');
+  document.getElementById('quiz-result').classList.add('hidden');
+  renderQuestion();
+}
+
+function startQuiz(requireName = false) {
+  const nameInput = document.getElementById('student-name');
+  if (requireName && userRole === 'siswa' && !nameInput.value.trim()) { alert('Silakan isi Nama Lengkap terlebih dahulu!'); return; }
+  autoPrepareFreshQuiz();
+}
+function renderQuestion() {
+  const item = quizQuestions[qIndex];
+  document.getElementById('q-progress').textContent = `Soal ${qIndex + 1} / ${quizQuestions.length}`;
+  document.getElementById('q-score-live').textContent = `Skor: ${qScore}`;
+  document.getElementById('q-text').textContent = item.q;
+  document.getElementById('q-explain').classList.add('hidden');
+  document.getElementById('btn-next-q').classList.add('hidden');
+  const optWrap = document.getElementById('q-options'), letters = ['A', 'B', 'C', 'D'];
+  optWrap.innerHTML = '';
+  item.shuffledOptions.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    const isRight = opt === item.correct;
+    btn.setAttribute('data-correct', isRight ? 'true' : 'false');
+    btn.className = 'arch-elevated w-full text-left p-4 text-sm transition-all flex items-center gap-3 hover:border-teal-500';
+    btn.innerHTML = `<span class="font-mono font-bold" style="color: var(--primary);">${letters[idx]}.</span> <span>${opt}</span>`;
+    btn.onclick = () => selectAnswer(btn, isRight, opt, item.correct, item.explain);
+    optWrap.appendChild(btn);
+  });
+}
+function selectAnswer(btn, isCorrect, chosenText, correctText, explain) {
+  document.querySelectorAll('#q-options button').forEach(b => {
+    b.disabled = true;
+    if (b.getAttribute('data-correct') === 'true') b.classList.add('border-emerald-500', 'bg-emerald-500/15');
+  });
+  if (isCorrect) qScore += Math.round(100 / quizQuestions.length);
+  else btn.classList.add('border-red-500', 'bg-red-500/15');
+  quizHistory.push({ q: quizQuestions[qIndex].q, chosen: chosenText, correct: correctText, isCorrect, explain });
+  document.getElementById('q-score-live').textContent = `Skor: ${qScore}`;
+  const exp = document.getElementById('q-explain');
+  exp.innerHTML = `<strong>${isCorrect ? '✓ Benar!' : '✕ Kurang Tepat.'}</strong> ${explain}`;
+  exp.classList.remove('hidden');
+  document.getElementById('btn-next-q').classList.remove('hidden');
+}
+function nextQuestion() {
+  qIndex++;
+  if (qIndex < quizQuestions.length) renderQuestion();
+  else {
+    clearInterval(quizTimerInterval);
+    document.getElementById('quiz-body').classList.add('hidden');
+    document.getElementById('quiz-result').classList.remove('hidden');
+    const sName = document.getElementById('student-name').value.trim() || 'Peserta Didik SMA';
+    const finalVal = Math.min(100, qScore);
+    document.getElementById('cert-name').textContent = sName;
+    document.getElementById('cert-score').textContent = finalVal;
+    document.getElementById('cert-duration').textContent = `Waktu Pengerjaan: ${formatDuration(quizElapsedSec)}`;
+    document.getElementById('cert-date').textContent = 'Diterbitkan: ' + new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+    const revList = document.getElementById('quiz-review-list');
+    if (revList) {
+      revList.innerHTML = quizHistory.map((h, i) => `
+        <div class="arch-surface p-3 text-xs space-y-1">
+          <div class="font-semibold">${i + 1}. ${h.q}</div>
+          <div class="${h.isCorrect ? 'text-emerald-600' : 'text-red-600'}">Jawabanmu: <strong>${h.chosen}</strong> ${h.isCorrect ? '✓' : `✕ (Kunci: ${h.correct})`}</div>
+        </div>
+      `).join('');
+    }
+    const logs = JSON.parse(localStorage.getItem('probaverse_student_scores') || '[]');
+    logs.unshift({ name: sName, rombel: (loggedStudentClass || '-').split('|')[0].trim(), grade: document.getElementById('quiz-grade').value, score: finalVal, time: new Date().toLocaleString('id-ID') });
+    localStorage.setItem('probaverse_student_scores', JSON.stringify(logs.slice(0, 50)));
+  }
+}
+
+function downloadCertificatePNG() {
+  const studentName = document.getElementById('student-name').value.trim() || 'Peserta Didik SMA';
+  const finalScore = Math.min(100, qScore);
+  const canvas = document.createElement('canvas'); canvas.width = 1400; canvas.height = 990;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#0F2942'; ctx.fillRect(0, 0, 1400, 990);
+  ctx.strokeStyle = '#F59E0B'; ctx.lineWidth = 6; ctx.strokeRect(36, 36, 1328, 918);
+  ctx.textAlign = 'center'; ctx.fillStyle = '#FBBF24'; ctx.font = '700 22px Inter, sans-serif';
+  ctx.fillText('SERTIFIKAT PENGUASAAN • PROBAVERSE SMA', 700, 160);
+  ctx.fillStyle = '#FFFFFF'; ctx.font = '800 54px Inter, sans-serif'; ctx.fillText(studentName, 700, 360);
+  ctx.fillStyle = '#34D399'; ctx.font = '800 72px monospace'; ctx.fillText(`SKOR: ${finalScore}`, 700, 560);
+  ctx.fillStyle = '#CBD5E1'; ctx.font = '500 20px Inter, sans-serif';
+  ctx.fillText('Fadhilla Putri Amalia Rosanita Tambunan (NIM: 250504001) • Universitas Samudra', 700, 840);
+  const link = document.createElement('a'); link.download = `Sertifikat_PROBAVERSE_${studentName}.png`; link.href = canvas.toDataURL('image/png'); link.click();
+}
+
+/* ==================== PRESENTASI, PORTAL & GURU ==================== */
+const slides = [
+  { tag: 'SLIDE 1 • IDENTITAS', title: 'PROBAVERSE SMA', body: '<p>Platform Media Pembelajaran Interaktif Peluang, Statistika & Kombinatorika.</p>' },
+  { tag: 'SLIDE 2 • INOVASI', title: 'Alat Peraga Fisik + Simulasi Digital', body: '<p>Mengintegrasikan Smart Galton & Combo Box dengan laboratorium virtual interaktif.</p>' }
+];
+let currentSlide = 0;
+function openPresentation() { if (userRole !== 'guru') return; currentSlide = 0; const ov = document.getElementById('presentation-overlay'); ov.classList.remove('hidden'); ov.classList.add('flex'); renderSlide(); }
+function closePresentation() { const ov = document.getElementById('presentation-overlay'); ov.classList.add('hidden'); ov.classList.remove('flex'); }
+function changeSlide(dir) { currentSlide = (currentSlide + dir + slides.length) % slides.length; renderSlide(); }
+function renderSlide() {
+  const s = slides[currentSlide];
+  document.getElementById('slide-content').innerHTML = `<span class="tag-pill mb-4">${s.tag}</span><h2 class="text-3xl font-bold mb-4">${s.title}</h2>${s.body}`;
+  document.getElementById('slide-indicator').textContent = `Slide ${currentSlide + 1} / ${slides.length}`;
+}
+
+let TEACHER_PIN = localStorage.getItem('probaverse_teacher_pin') || 'GURU2026';
+let userRole = sessionStorage.getItem('probaverse_role') || 'siswa';
+let loggedStudentName = sessionStorage.getItem('probaverse_student_name') || '';
+let loggedStudentClass = sessionStorage.getItem('probaverse_student_class') || '';
+let loggedTeacherName = sessionStorage.getItem('probaverse_teacher_name') || '';
+
+function switchGateTab(tab) {
+  const panelSiswa = document.getElementById('gate-panel-siswa'), panelGuru = document.getElementById('gate-panel-guru');
+  const tabSiswa = document.getElementById('tab-role-siswa'), tabGuru = document.getElementById('tab-role-guru');
+  if (tab === 'guru') {
+    panelGuru.classList.remove('hidden'); panelSiswa.classList.add('hidden');
+    tabGuru.className = 'btn-base btn-amber text-xs sm:text-sm py-2.5'; tabSiswa.className = 'btn-base btn-secondary text-xs sm:text-sm py-2.5';
+  } else {
+    panelSiswa.classList.remove('hidden'); panelGuru.classList.add('hidden');
+    tabSiswa.className = 'btn-base btn-amber text-xs sm:text-sm py-2.5'; tabGuru.className = 'btn-base btn-secondary text-xs sm:text-sm py-2.5';
+  }
+}
+
+function loginTeacherMode() {
+  const entered = document.getElementById('teacher-pin-input')?.value.trim() || '';
+  if (entered !== TEACHER_PIN) return alert('PIN Guru salah!');
+  userRole = 'guru';
+  loggedTeacherName = document.getElementById('gate-teacher-name')?.value.trim() || 'Bapak/Ibu Guru';
+  sessionStorage.setItem('probaverse_role', 'guru');
+  sessionStorage.setItem('probaverse_teacher_name', loggedTeacherName);
+  setActiveGrade('ALL'); navTo('home');
+}
+
+function switchRoleGate() {
+  userRole = 'siswa'; sessionStorage.removeItem('probaverse_role');
+  const gate = document.getElementById('grade-gate-overlay');
+  if (gate) { gate.classList.remove('hidden'); gate.style.display = 'flex'; }
+  switchGateTab('siswa');
+}
+
+function handleGlobalGradeChange(val) { if (userRole === 'guru') setActiveGrade(val); }
+
+function switchGuruTab(tabName) {
+  ['monitoring', 'logs', 'scores', 'banksoal'].forEach(k => {
+    const btn = document.getElementById(`gtab-btn-${k}`);
+    if (btn) btn.className = (k === tabName) ? 'btn-base btn-amber text-xs py-2 px-4' : 'btn-base btn-secondary text-xs py-2 px-4';
+  });
+  document.getElementById('gtab-panel-monitoring')?.classList.toggle('hidden', tabName !== 'monitoring');
+  document.getElementById('gtab-panel-logs')?.classList.toggle('hidden', tabName !== 'logs');
+  const pSB = document.getElementById('gtab-panel-scores-bank');
+  if (tabName === 'scores' || tabName === 'banksoal') {
+    pSB?.classList.remove('hidden');
+    document.getElementById('gtab-card-scores')?.classList.toggle('hidden', tabName !== 'scores');
+    document.getElementById('gtab-card-banksoal')?.classList.toggle('hidden', tabName !== 'banksoal');
+  } else pSB?.classList.add('hidden');
+}
+
+function renderTeacherPanel() {
+  if (userRole !== 'guru') return;
+  const logs = JSON.parse(localStorage.getItem('probaverse_student_scores') || '[]');
+  document.getElementById('stat-student-count').textContent = logs.length;
+  const tbody = document.getElementById('teacher-score-tbody');
+  if (tbody) {
+    tbody.innerHTML = logs.length
+      ? logs.map(l => `<tr><td class="p-3 font-bold">${l.name} (${l.rombel})</td><td class="p-3">Kelas ${l.grade}</td><td class="p-3 font-bold text-emerald-600">${l.score}</td><td class="p-3">${l.time}</td></tr>`).join('')
+      : '<tr><td colspan="4" class="p-4 text-center text-[#5F6368]">Belum ada data nilai siswa.</td></tr>';
+  }
+}
+
+function addTeacherQuestion() {
+  if (userRole !== 'guru') return;
+  const qText = document.getElementById('t-q-text').value.trim();
+  const correct = document.getElementById('t-q-correct').value.trim();
+  if (!qText || !correct) return alert('Isi pertanyaan dan jawaban!');
+  const customQs = getCustomTeacherQuestions();
+  customQs.unshift({ grade: document.getElementById('t-q-grade').value, sub: document.getElementById('t-q-sub').value, q: qText, correct, wrongs: [document.getElementById('t-q-w1').value || 'A', document.getElementById('t-q-w2').value || 'B', document.getElementById('t-q-w3').value || 'C'], explain: document.getElementById('t-q-explain').value || '' });
+  localStorage.setItem('probaverse_custom_questions', JSON.stringify(customQs));
+  alert('Soal berhasil disimpan!');
+}
+
+function exportMonitoringCSV() { alert('Mengekspor data monitoring ke CSV...'); }
+function clearAllMonitoringData() { if (confirm('Reset semua data?')) { localStorage.removeItem('probaverse_student_scores'); renderTeacherPanel(); } }
+function openLkpdModal() { const ov = document.getElementById('lkpd-drawer-overlay'); ov.classList.remove('hidden'); ov.classList.add('flex'); }
+function closeLkpdModal() { const ov = document.getElementById('lkpd-drawer-overlay'); ov.classList.add('hidden'); ov.classList.remove('flex'); }
+
+function enterStudentClass() {
+  const studentName = document.getElementById('gate-student-name')?.value.trim() || '';
+  const classVal = document.getElementById('gate-student-class')?.value.trim() || '';
+  if (!studentName || !classVal) { document.getElementById('gate-siswa-error')?.classList.remove('hidden'); return; }
+  document.getElementById('gate-siswa-error')?.classList.add('hidden');
+  const [rombelLabel, detectedGrade] = classVal.split('|');
+  userRole = 'siswa'; loggedStudentName = studentName; loggedStudentClass = rombelLabel;
+  sessionStorage.setItem('probaverse_role', 'siswa');
+  sessionStorage.setItem('probaverse_student_name', studentName);
+  sessionStorage.setItem('probaverse_student_class', rombelLabel);
+  recordStudentActivity('Login / Masuk ke Kelas', `Masuk ke ${rombelLabel}`);
+  setActiveGrade(detectedGrade || 'X'); navTo('home');
+}
+
+function setActiveGrade(grade) {
+  currentActiveGrade = grade;
+  const gate = document.getElementById('grade-gate-overlay');
+  if (gate) { gate.classList.add('hidden'); gate.style.display = 'none'; }
+  renderNavByRole(userRole, 'home');
+
+  const isGuru = userRole === 'guru';
+  document.getElementById('student-welcome-banner')?.classList.toggle('hidden', isGuru);
+  document.getElementById('teacher-welcome-banner')?.classList.toggle('hidden', !isGuru);
+  document.getElementById('teacher-yt-editor')?.classList.toggle('hidden', !isGuru);
+  document.getElementById('btn-presentation-mode')?.classList.toggle('hidden', !isGuru);
+
+  if (isGuru) {
+    document.getElementById('role-status-badge').textContent = 'Ruang Guru';
+    document.getElementById('global-grade-select')?.classList.remove('hidden');
+    document.getElementById('locked-grade-badge')?.classList.add('hidden');
+    renderTeacherPanel();
+  } else {
+    document.getElementById('role-status-badge').textContent = 'Ruang Siswa';
+    document.getElementById('global-grade-select')?.classList.add('hidden');
+    const lb = document.getElementById('locked-grade-badge');
+    if (lb) { lb.classList.remove('hidden'); lb.textContent = `Kelas ${grade}`; }
+    document.getElementById('student-banner-name').textContent = loggedStudentName || 'Peserta Didik';
+    document.getElementById('student-banner-class').textContent = `${loggedStudentClass} • Kelas ${grade}`;
+    document.getElementById('student-name').value = loggedStudentName;
+  }
+
+  document.querySelectorAll('[data-grade-card]').forEach(card => {
+    card.style.display = (grade === 'ALL' || card.getAttribute('data-grade-card') === grade) ? '' : 'none';
+  });
+
+  const defaultGrade = grade === 'ALL' ? 'X' : grade;
+  openMateriReader(defaultGrade, 0);
+  updateStudentProgressUI();
+  switchSim(defaultGrade === 'X' ? 0 : (defaultGrade === 'XI' ? 1 : 2));
+  selectVideoGrade(defaultGrade);
+  initGame();
+  document.getElementById('quiz-grade').value = grade;
+  document.getElementById('quiz-locked-grade-badge').textContent = `Khusus Kelas ${grade}`;
+  autoPrepareFreshQuiz();
+}
+
+/* ==================== SOUND FX ENGINE ==================== */
+let soundEnabled = true;
+function toggleSoundFX() {
+  soundEnabled = !soundEnabled;
+  const icon = document.getElementById('sound-toggle-icon');
+  if (icon) { icon.setAttribute('data-lucide', soundEnabled ? 'volume-2' : 'volume-x'); lucide.createIcons(); }
+}
+
+initGame();
+if (userRole === 'guru') setActiveGrade('ALL');
+</script>
+</body>
+</html>
